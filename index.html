@@ -5,195 +5,292 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>遊戲吧 Players’ Tavern</title>
 <style>
-:root{--bg:#fff;--fg:#141414;--mut:#6b6b6b;--card:#f6f3ef;--line:#e6e0d8;--ac:#a8714a;--ac2:#7b4a30;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--fg:#f1ede8;--mut:#a39d95;--card:#1a1816;--line:#2b2723;--ac:#d29a70}}
-:root[data-theme="dark"]{--bg:#0e0e0e;--fg:#f1ede8;--mut:#a39d95;--card:#1a1816;--line:#2b2723;--ac:#d29a70}
+:root{--bg:#fff;--fg:#141414;--mut:#6b6b6b;--card:#f6f3ef;--line:#e6e0d8;--ac:#a8714a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0e0e0e;--fg:#f1ede8;--mut:#a39d95;--card:#1a1816;--line:#2b2723;--ac:#d29a70;--on:#1a1208}
+:root[data-theme="sand"]{--bg:#f3e7d6;--fg:#2b1d12;--mut:#7a6652;--card:#ebdcc6;--line:#dac8ad;--ac:#8a5530;--on:#fff}
+:root[data-theme="navy"]{--bg:#0b1426;--fg:#e8eef9;--mut:#94a3bd;--card:#131f38;--line:#22304f;--ac:#6ea8ff;--on:#07121f}
+:root[data-theme="forest"]{--bg:#0d1a14;--fg:#e6f1ea;--mut:#98b2a3;--card:#14261d;--line:#223a2e;--ac:#5fcf94;--on:#06180f}
+:root[data-theme="violet"]{--bg:#150f24;--fg:#efe9fb;--mut:#a99dc4;--card:#20173a;--line:#33274f;--ac:#b18cff;--on:#1b0f33}
+:root[data-theme="sakura"]{--bg:#fdf0f2;--fg:#3a1820;--mut:#8a6068;--card:#f8e0e5;--line:#efc9d1;--ac:#cf4a74;--on:#fff}
 html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));font-size:16px}
 html[data-size="s"]{font-size:14px}html[data-size="l"]{font-size:19px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.8;transition:background .4s,color .4s}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.85;letter-spacing:.015em;transition:background .5s,color .5s}
+html[lang="en"] body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;line-height:1.7}
+html[lang="ja"] body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;line-break:strict}
+html[lang="ko"] body{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;letter-spacing:0}
+h1,h2,summary{text-wrap:balance}p,li{text-wrap:pretty}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:inherit;justify-self:start;white-space:nowrap}.brand .t{display:flex;align-items:baseline;gap:.25em}.brand .t em{font-style:normal;word-spacing:-.12em;letter-spacing:0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:inherit;justify-self:start;white-space:nowrap}
 .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
-nav{display:flex;gap:26px;font-size:.9rem;justify-self:center}nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ac)}
-@media(max-width:640px){nav{display:none}.brand .t{font-size:.95rem}}
-.gear{grid-column:3;justify-self:end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:transform .5s}
+.brand .t{display:flex;align-items:baseline;gap:.25em}.brand .t em{font-style:normal;word-spacing:-.12em;letter-spacing:0}
+nav{display:flex;gap:26px;font-size:.9rem;justify-self:center;white-space:nowrap}nav a{color:var(--mut);text-decoration:none;transition:color .3s}nav a:hover{color:var(--ac)}
+@media(max-width:700px){nav{display:none}.brand .t{font-size:.95rem}}
+.gear{grid-column:3;justify-self:end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .gear:hover{transform:rotate(90deg)}
 main{max-width:860px;margin:0 auto;padding:0 20px 60px}
 .hero{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
 .hero img{width:140px;border-radius:28px;box-shadow:0 18px 50px rgba(120,74,48,.3)}
-.hero h1{font-size:2.2rem;margin:14px 0 0;letter-spacing:0}.btn{display:inline-block;margin-top:18px;padding:12px 30px;border-radius:999px;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 28px rgba(168,113,74,.35);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 34px rgba(168,113,74,.45)}
+.hero h1{font-size:2.2rem;margin:14px 0 0;letter-spacing:0}
 .hero p{color:var(--mut);margin:0}
 .hero .down{margin-top:26px;color:var(--ac);animation:bob 1.8s infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
+.btn{display:inline-block;margin-top:18px;padding:12px 30px;border-radius:999px;background:var(--ac);color:var(--on);text-decoration:none;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 34px rgba(0,0,0,.28)}
 section{padding:56px 0 8px}
-h2{font-size:1.6rem;margin:0 0 6px}h2 small{display:block;font-size:.8rem;color:var(--ac);letter-spacing:.2em;font-weight:500}
+h2{font-size:1.6rem;margin:0 0 6px;line-height:1.4}h2 small{display:block;font-size:.8rem;color:var(--ac);letter-spacing:.2em;font-weight:500}
 .reveal{opacity:0;transform:translateY(48px) scale(.985);filter:blur(6px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1),filter 1s ease}
 .reveal.in{opacity:1;transform:none;filter:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:16px}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
-summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"＋";color:var(--ac);transition:transform .3s}
-details.o summary::after{transform:rotate(45deg)}summary::after{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+summary::after{content:"＋";color:var(--ac);flex:none;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+details.o summary::after{transform:rotate(45deg)}
 details>div{padding:0 20px 18px;overflow:hidden}
-@keyframes fade{from{opacity:0;transform:translateY(-6px)}}
-ul,ol{padding-left:1.2em;margin:.4em 0}li{margin:.55em 0}
+ul{padding-left:1.2em;margin:.4em 0}li{margin:.55em 0}
+ol{list-style:none;padding:0;margin:.4em 0;counter-reset:n}
+ol>li{counter-increment:n;position:relative;padding-left:2.3em}
+ol>li::before{content:counter(n);position:absolute;left:0;top:.35em;width:1.55em;height:1.55em;border-radius:50%;background:var(--ac);color:var(--on);font-size:.78rem;display:grid;place-items:center;font-weight:700;line-height:1}
 li b{color:var(--ac)}
-.note{font-size:.9rem;color:var(--mut);border-left:3px solid var(--ac);padding:2px 12px;margin:10px 0}
+.note{font-size:.9rem;color:var(--mut);border-left:3px solid var(--ac);padding:2px 12px;margin:8px 0 0}
 .lead{border-left:4px solid var(--ac);padding:10px 16px;background:var(--card);border-radius:0 12px 12px 0;color:var(--mut);margin-top:14px}
-.steps{display:grid;gap:10px;margin-top:10px}
+.wish{text-align:center;color:var(--mut);margin-top:22px}
+.date{text-align:right;color:var(--mut);font-size:.85rem;margin-top:14px}
+.steps{display:grid;gap:12px;margin-top:10px}
 .step{display:flex;gap:14px;align-items:flex-start}
-.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-style:normal;font-weight:700}
+.live{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.lh{display:flex;align-items:center;gap:10px;width:100%}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
+.dot.ok{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.nums{display:flex;gap:34px}.nums strong{display:block;font-size:2rem;line-height:1.2;font-variant-numeric:tabular-nums}.nums span{color:var(--mut);font-size:.85rem}
+.live .btn{margin:0}.off{width:100%;margin:0;color:var(--mut);font-size:.8rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
-.link{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .3s,border-color .3s}
-.link:hover{transform:translateY(-6px);border-color:var(--ac)}
+.link{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s,opacity 1s ease,filter 1s ease}
+.link.in:hover{transform:translateY(-6px);border-color:var(--ac)}
 .link h3{margin:0 0 6px}.link p{margin:0;color:var(--mut);font-size:.92rem}.link span{display:inline-block;margin-top:12px;color:var(--ac);font-weight:700}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 20px 40px;border-top:1px solid var(--line)}
 footer a{color:var(--ac);cursor:pointer}
-.ov{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--fg);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;clip-path:circle(0px at calc(100% - 42px) calc(env(safe-area-inset-top,0px) + 32px));transition:clip-path .75s cubic-bezier(.77,0,.18,1),visibility 0s .75s}
-.ov.on{visibility:visible;clip-path:circle(160% at calc(100% - 42px) calc(env(safe-area-inset-top,0px) + 32px));transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s}.panel>*{opacity:0;transform:translateY(24px);transition:opacity .4s,transform .4s}.ov.on .panel>*{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(.3s + var(--i,0)*.09s)}
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--fg);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;clip-path:circle(0px at calc(100% - 42px) calc(env(safe-area-inset-top,0px) + 32px));transition:clip-path .75s cubic-bezier(.77,0,.18,1),visibility 0s .75s,background .5s}
+.ov.on{visibility:visible;clip-path:circle(160% at calc(100% - 42px) calc(env(safe-area-inset-top,0px) + 32px));transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s,background .5s}
 .panel{max-width:640px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 22px) 24px calc(env(safe-area-inset-bottom,0px) + 40px)}
-.panel h3{margin:0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
-.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{border:0;background:transparent;color:var(--fg);padding:8px 16px;cursor:pointer;font:inherit}
-.seg button.on{background:var(--ac);color:#fff}
+.panel>*{opacity:0;transform:translateY(24px);transition:opacity .4s,transform .4s}
+.ov.on .panel>*{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(.3s + var(--i,0)*.09s)}
+.panel h3{margin:0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 6px;flex-wrap:wrap}
+.row.col{flex-direction:column;align-items:stretch}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--fg);padding:8px 16px;cursor:pointer;font:inherit;transition:background .3s,color .3s}
+.seg button.on{background:var(--ac);color:var(--on)}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:4px}
+.sws button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font:inherit;font-size:.82rem;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s}
+.sws button:hover{transform:translateY(-2px)}
+.sws button.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.sws i{width:36px;height:36px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
 .x{border:0;background:var(--card);color:var(--fg);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
 .top{display:flex;justify-content:space-between;align-items:center}
-@media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none;filter:none}.down{animation:none}}
+main{overflow-x:clip;transition:opacity .3s ease,transform .3s ease}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 45%,#fff));z-index:40;transition:transform .15s linear}
+header{animation:hdr .9s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes hdr{from{opacity:0;transform:translateY(-100%)}}
+@keyframes up{from{opacity:0;transform:translateY(34px);filter:blur(8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-8deg);filter:blur(10px)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes orb{to{transform:translate(40px,-30px) scale(1.2)}}
+.hero{position:relative;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);background:var(--ac);opacity:.3;animation:orb 14s ease-in-out infinite alternate}
+.hero::before{width:300px;height:300px;top:6%;left:-6%}.hero::after{width:240px;height:240px;bottom:8%;right:-4%;opacity:.22;animation-delay:-7s}
+.hero>*{animation:up 1s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(.3s + var(--k,0)*.13s)}
+.hero>:nth-child(2){--k:2}.hero>:nth-child(3){--k:3}.hero>:nth-child(4){--k:4}
+.hero img{animation:pop 1.1s cubic-bezier(.22,1,.36,1) .2s backwards,float 6s ease-in-out 1.4s infinite}
+.hero .down{animation:up 1s cubic-bezier(.22,1,.36,1) 1.1s backwards,bob 1.8s ease-in-out 2.1s infinite}
+nav a{position:relative;padding:4px 0}nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ac);transform:scaleX(0);transition:transform .45s cubic-bezier(.22,1,.36,1)}nav a.on{color:var(--ac)}nav a.on::after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%)}.btn:hover::after{transform:translateX(120%);transition:transform .8s}.btn:active{transform:scale(.96)}
+details.o :is(li,.step){animation:up .7s cubic-bezier(.22,1,.36,1) backwards}details.o :is(li,.step):nth-child(2){animation-delay:.08s}details.o :is(li,.step):nth-child(3){animation-delay:.16s}details.o :is(li,.step):nth-child(4){animation-delay:.24s}
+.blk{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer;text-align:left;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .4s}
+.blk:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 10px 26px rgba(0,0,0,.14)}.blk:active{transform:scale(.98)}
+.blk .bt{flex:1;display:flex;flex-direction:column;line-height:1.4}.blk small{color:var(--mut)}.chev{font-size:1.6rem;color:var(--ac);transition:transform .4s}.blk:hover .chev{transform:translateX(4px)}
+.mini{position:relative;display:block;width:64px;height:48px;flex:none;border-radius:12px;background:var(--b);border:1px solid rgba(128,128,128,.35);overflow:hidden}.mini i{position:absolute;display:block}
+.mini i:nth-child(1){top:12%;left:10%;width:34%;height:9%;border-radius:4px;background:var(--a)}.mini i:nth-child(2){top:34%;left:10%;right:10%;height:26%;border-radius:5px;background:var(--c)}.mini i:nth-child(3){bottom:12%;left:10%;width:30%;height:14%;border-radius:999px;background:var(--a)}
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.sheet.on{opacity:1;visibility:visible;transition:opacity .35s}
+.sc{width:min(520px,100%);max-height:86vh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:26px;padding:20px;transform:translateY(50px) scale(.94);opacity:0;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s}
+.sheet.on .sc{transform:none;opacity:1}
+.pks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}@media(min-width:480px){.pks{grid-template-columns:repeat(3,1fr)}}
+.pk{position:relative;display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:8px 8px 10px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--fg);font:inherit;font-size:.85rem;cursor:pointer;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .3s}
+.pk:hover{transform:translateY(-4px) scale(1.02)}.pk:active{transform:scale(.96)}.pk .mini{width:100%;height:auto;aspect-ratio:4/3}
+.pk.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.pk.on::after{content:"✓";position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--ac);color:var(--on);font-size:.8rem;display:grid;place-items:center;animation:pop2 .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop2{from{transform:scale(0)}}
+.sheet.on .pk{animation:pkin .7s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(.15s + var(--n)*.06s)}
+@keyframes pkin{from{opacity:0;transform:translateY(22px) scale(.9)}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vt .85s cubic-bezier(.22,1,.36,1)}
+@keyframes vt{from{clip-path:circle(0 at var(--vx,50%) var(--vy,50%))}to{clip-path:circle(150% at var(--vx,50%) var(--vy,50%))}}
+.hero::before,.hero::after{display:none}
+@keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,9px,0)}}
+.hero .down{will-change:transform;backface-visibility:hidden}
+#bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--p:0}
+#bgfx i{position:absolute;display:block;aspect-ratio:1;border-radius:50%;will-change:transform,opacity;animation:drift 18s ease-in-out infinite alternate}
+#bgfx i:nth-child(1){width:min(60vw,720px);left:max(-14vw,-160px);top:2vh;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 52%,transparent) 0,transparent 68%);opacity:calc(.55 - var(--p)*.2);transform:translate3d(calc(var(--p)*8vw),calc(var(--p)*60vh),0) scale(calc(1 + var(--p)*.25))}
+#bgfx i:nth-child(2){width:min(52vw,640px);right:max(-12vw,-140px);top:18vh;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 44%,transparent) 0,transparent 68%);opacity:calc(.42 + var(--p)*.1);transform:translate3d(calc(var(--p)*-9vw),calc(var(--p)*40vh),0) scale(calc(1.05 - var(--p)*.15));animation-duration:22s;animation-delay:-8s;animation-direction:alternate-reverse}
+#bgfx i:nth-child(3){width:min(44vw,520px);left:6vw;bottom:-24vh;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 34%,transparent) 0,transparent 68%);opacity:calc(.12 + var(--p)*.4);transform:translate3d(calc(var(--p)*-4vw),calc(var(--p)*-22vh),0);animation-duration:25s}
+@keyframes drift{to{translate:3vw -4vh}}
+#bgfx i:nth-child(2){display:none}
+#bgfx i:nth-child(1){width:150vw;left:-25vw;right:auto;top:-34vh;aspect-ratio:2/1;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 26%,transparent),transparent);opacity:calc(1 - var(--p)*.75);transform:translate3d(0,calc(var(--p)*45vh),0) scale(calc(1 + var(--p)*.12))}
+#bgfx i:nth-child(3){width:150vw;left:-25vw;bottom:-44vh;aspect-ratio:2/1;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 22%,transparent),transparent);opacity:var(--p);transform:translate3d(0,calc(var(--p)*-14vh),0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
 <header>
-  <a class="brand" href="#top"><img id="logo" src="data:image/jpeg;base64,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" alt="遊戲吧 Players’ Tavern 頭像"><span class="t"><span>遊戲吧</span><em>Players’ Tavern</em></span></a>
-  <nav><a href="#intro">社群介紹</a><a href="#rules">伺服器規則</a><a href="#zone">社群專區</a></nav>
-  <button class="gear" id="openSet" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <a class="brand" href="#top"><img id="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEAAQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3c0lKaSvDR7KCiikoGLRSZpRSADRRRTAKKKKACiikoAWg0ZpKACloFBoAKM0ZpKAFFFApM0gFpO9FKKYBRRRSEBoFJQKYx1BNJRRYBaUU2l4osIDRR1oxSADSUtBpjGmilpKQBRRRTAM0vapbW1nutwhVTtxnLYqb+yr7+5H/AN9iixLaRUFIau/2Vff3I/8Av4KT+yr7+5H/AN9iizDmXcp0VV12/ttDlii1F2R5lLoEQvkA47VlnxZo3/PW4/8AAdqhzS0ZooSaukb1FYP/AAlmjf8APW4/8B2o/wCEs0b/AJ7XH/fhqXtI9w9nLsbworB/4SzRv+etx/34ag+LNF/563H/AIDtT9pHuHs5djeoFYH/AAlmjf8APW4/8B2o/wCEs0b/AJ63H/gO1L2ke4/Zy7G/SGsH/hLNG/563H/fhqP+Er0b/nrcf9+Go9pHuHs5djeFOFYC+KtGJAM8y57mFsCt3S9uqQmbTpoLpB97y5ASv1HUfiKamnsTKLjuOpKlmt54R+9idfciodwPSqZK1FooAooAKUUlKKYwooooAUUtIDRmkIKKDRTGJSUtJQAUUUvakBq+HfvT/Rf61rZrJ8O/en+i/wBa1a1jsc0/iFzQaBQadiDzD4yn/ib6WP8Ap3f/ANDriB0rt/jJ/wAhnTP+vd//AEOuIHSvOrfGz2MP/CQUGikNZG4UUUUAFFBooAKKKBQAnWprS4uLO5S5tZ5IJkOVkjbaw/Go6Q0xWPVfA/jePVZU0vVdkV83EUoGEnPpjs3t0Pb0rqbnTrWcktGEb+8nBr5/2ksCCQQcgg4Ir2f4fa+db0gxXThr+1AWY95F/hf+h9/rXXRqc2kjzsTR5PeiS3mmzQAun72MdwOR9RVEc11ZPNZ+oaakwMsACS9SOzf4Gt3HsYRqdzEopxBUlWBVgcEHtTTUmoUZpKWi4BRRR3pAKaTNBNJTAKKCrf3W/Kkw39xvypXGLS0mH/uN+VGH/uN+VFwNbw91n+i/1rW71j+HifMnBBHC/wBa1+K1i9DnqL3haDSUhqiDzL4x/wDIY0z/AK9n/wDQ64fNdr8ZTjWNL6/8e7/+h1xAP1rza3xs9jD/AMJDs0maT86M/WsjYUUtNz9aM0AOJpKT86M0wHUU3P1oyfQ0AOopuT6GlWkK44Vp+GNZfQ9bt74E+UDsnX+9Gfvfl1+orMzxUUnPB6U02ndCcVJWZ9FKQwDKwYEZBHQj1p1c/wDDu9N94Psndt0kKmBz7ocD/wAdxW+TXqQd1c8Sa5ZNFDV7Pz4zNGP3qjkD+If41hDmurrF1m18qbzo1+WQ8gdjUyXU0py6Gfiikw/9xvyo2v8A3W/Kouai5pKMetFABWD8QpZYPAmvTQSyRSx2ErJJGxVlIHUEcg1vVz3xJ/5J94h/7B8v8qGVHdHzt/bmuH/mO6t/4Gy//FUDXNc/6Dmq/wDgbJ/8VWetL3qDtsjRGt65/wBBzVf/AANk/wDiqa+t65j/AJDmq/8AgbJ/8VVAnFA5qQPcP2Wb6/vNS8Qre393dhLeAoJ52k2/M+cbicV7qa8F/ZRXGqeIz/07Qf8AoT170a6Kex5mJ/iMSkI4paDWpgfPv7Us9zB4m8PiC5niBspSRHIVB/ee1eTC/v8AH/H/AHf/AH+b/GvWP2qx/wAVL4e/68pf/RlePiuWovePVofw0WDfX/8Az/3f/f8Ab/Gk+3X/APz/AN3/AN/2/wAagNFRZG1yf7df/wDP/d/9/wBv8aX7df8A/P8A3f8A3/b/ABqvRRYLlkX1/wD8/wDd/wDf9v8AGj7df/8AP/d/9/m/xqtSmiwXLH26+/5/7v8A7/t/jSfbr/8A5/7v/v8AN/jUGKAKLILk4vr/ALX11/3+b/Grdpr2r2rApfSuP7sp3g/nWaRTTSsmFztdK8YW9w6wX8YtnPAkB+Qn37j+VdMi7ueoryErmu48BasWj/sm4bLIpaBj6Dqv4dR+NZTglqhpnu3wcuN2n6laE/6uZJAP95SD/wCg13JrzL4NyH+1dTTsbdD+T/8A169NrsoO8EeXiVaoxawvH2kXGu+D9S0uzuJra7lhLW0sUhRllX5k5HPJGD7Gt3tQMhgR1HStWrmCdnc+KYdZ14DMmt6sG7hryTIPp1om13XDx/bmq/8AgZJ/8VW/8Y9KTRPiPrNnEuyJ5/tEQHZZAH/mxH4Vx+M1ytWZ7EWmk0fT3w8llm8BaDLNLJLK9jGzySMWZjjqSeSa3jXP/DgY+H/h8f8AUPj/AJV0GK0Wxxy3Ylc98SP+SfeIf+wfL/KuhrnviP8A8k/8Qf8AYPl/lQEd0fMwpaQ0mazO0DSg0oGaR+BQB7d+ymf+Jj4j/wCveD/0J694rwP9lAk6j4kz/wA+9v8A+hSV74OldFPY8zE/xGJRRQa0MD58/ar/AORm8P8A/XjL/wCjK8gFeu/tVnHifw//ANeMv/o015Ctcs/iPVofw0OxSGlzTS2TUGoneloAoNMAFLSUUgFpaTNGaACkxRmlFADcVLBdSWlzFcxHDxOHH4U3FQv1oA+nPgpH5k+p3gHyNFCF/wCBEt/IV6ZXB/Am3K+ALa9YfNdhSD/sooUfrmu9rekrRR5mIleowpO9BNIa1MD5r/ahgEfxEs5wP+PjS4yfcq7r/LFeWrxXrv7UhU+MdHXuNNbP4zNXkLcVzT3PVofw0fT3w5/5J/4f/wCwfH/Kugrnvhx/yT/w/wD9g+L+VdDVdDnluxtc98SP+Sf+IP8AsHy/yroa574kf8k/8Qf9g+X+VAR3R8zDmmtwaVTjiul8AeErnxbrP2RHaG0hAe6nAzsXsB/tHoPxPas+p2tpK5leHdH1XXbz7JpVjPdyjlgg4QerMeFH1NegWnwa1qaENe6rY2bHqkatKR+IwK9e0LSdO0PT49P0u1S2t4+ir1Y/3mPVmPqa0C2RVKPc55Vn0Ob+CfgZvB91qsjan9t+1xxLjydmzaWPqc9a9MNZXh4fPN9B/WtY1tDY4qrbldiUhpaQ81ZkeXfGbwC3jHWdLvBqv2L7JbvFt8jfuy+c53DFcUPgrx/yMzf+Af8A9nXuGvcTRf7p/nWYTWMlqdlOpJRSR5C3wV/6mZv/AAD/APs6pax8ITpuk3mo/wDCRGUWsDzeX9kxu2gnGd3GcV7TzWN45cr4M1vHX+z5/wD0A1NkaKrK+58w5BJx60uKZCPlyafmszqExSNxTqY3WgaPUNG+ET6jpFlqH/CQ+V9qt0m2C0zt3KDjO7nrVz/hSpP/ADMx/wDAP/7OvR/Bpz4P0X/rwg/9AFawrRJHK6sk9zyP/hSp/wChmP8A4B//AGdH/CliP+ZlP/gH/wDZ168DSE0+VE+1l3PIj8GG/wChlP8A4B//AGdIfgjJJhI/EmZG4UfY+/8A33XrhbFb2jWLQj7TOMSEfIp/hHqfehRTFKvJLcd4d0qDQvD+n6NbNuisrdIFYjBbaOW/E5P41epTzSdq2SOJu7uJSGlowO5xQB8w/tJXouPicbcHItLCGI+xbc5/9CFebkZruPjfpt/B8Q7/AFG6AeDUZDPbSqOCgwuz2KgAEfQ964lsAVzSep61JWgj6a+HH/JP/D//AGD4v5V0FYHw55+H/h//AK8Iv5VvmtFscst2BFc98Rv+RB1//rwk/lXQ0yaGGeF4Z4klikG10dQysPQg9RSEnZ3PkaXauTuGK+j/AIQaMmj+BLElALi+QXc57kuPlH4Lj8zW4fD+gEEHQ9LIP/TpH/hWgiqiLGihUUBVUDAAHQCklY1nU5lYdiilopmRqeHh8030H9a1jWT4d+9P9F/rWqa1ic1T4hKKKKsgzdZtbi4kiaGPcFUg8gd6of2bff8APD/x4f410QNGazcbs0U2lY57+zb3/nj/AOPCszxToWp33hvVLS3tTJNPaSxxpvUbmKkAcn1rtM0Zo5ENVWfKLfCb4hKMDw7L+E8R/wDZ6aPhP8Q/+hcm/wC/sX/xdfWHFLmp9kjb63PsfJ//AAqf4hf9C7N/3+i/+LpT8JfiCR/yLsv/AH/i/wDi6+rs+1GafskH1ufY4vwromqWfhnS7O6tTHPBZxRyIWU7WVQCODWn/Zt9/wA8f/Hh/jXRZpCafIYuq2c8NNvv+eP/AI8P8akj0i7Y/MY0Hu2f5Vu5paORC9oynY6bBakSH97KOjMOn0FXSaSkNUlYhtvcCaQUhNKKYhTVLVrjybRgDh3+Vf61cYgAk8Cue1Cf7Tclh9xeF+nrUydkXTjdnE/FbRo9X8EX2EBuLNTdQnHIKD5h+K5/Svm5nR2GHU/jX18yI6MjqGVgQwIyCD1BrNXw34eU5XQdLGOn+hx/4Vg4nbCpyqxT+HI/4t/4fwc/8S+L+VbxFNhiighSGCNIoo12oiKFVR6ADgCn1SIbu7iUUUUxAaBRQKAFFBopKANbw796f6L/AFrVNZPh370//Af61qmtInPP4goooqyAooooAQ0UGkoEOFLTRS0AFFFFABRRSZoAWikFKDQxik02lopCExQTSOwVSSQAOSSayL/UTIDFbkhehf1+lKTsVGLkO1W835t4jx/GR39qzqTpRmsm7nRFWVkLSGigCkUIaBS4pKBC4oNLSYoBCUooxR0oGBpDS0hoA1fDv3p/ov8AWtYgVk+HfvT/AEX+ta9ax2Oep8Q3FGKWg1RAhpOKzNbnmhliEUroCpzg9eaofbLv/n5k/Ooc7OxcabaudFxSEgVz32u7/wCfmT86yvFeo39v4Y1W4t72eKaKymeN1bBVghII980c5SpNnbBl9RS7l9RXyCPiD45ZefF2sf8AgR/9al/4T/xv/wBDbrH/AIEmp9qbfVJdz693D1o3D1r5B/4T7xx28W6z/wCBJpV+IHjcdfFmsf8AgSaXtRfVJdz69yKOK4nwpqOoXHhbSbi4vZ5ZpbKF5HdsszFAST71qC7uv+fiT86pTMnSaOi4o/OudN1df8/Mn501pp2+9PIf+BGnzi9kzopJY4xmR1Qf7RxVGfVIV4iVpT69BWPjnPf1paTkNU11Jbq4muD+8b5eyjoKgHFOpKk1SEpcUYopDFxRRQKBCfnRxS0UCCiiigaCkNLRQISkp1IaB3NXw796f6L/AFrWrI8O/en+i/1rWJ5rWOxhU+IWkNGaQmqMzH8Qf66H/cP86za0fEH+uh/3T/Os6sZbnTD4QrF8bnHg3Wz/ANQ+f/0A1tGqGvIkmi30ciq6NbyBlIyCNp4NJ7Gi3PlOFcRjNKfrXqQ0rSyP+Qdaf9+hR/ZGlf8AQOtf+/Qrm9qjv5Ty5aRhzXqP9kaV/wBA60/79Cj+ydLHTTrT/v0KXtUHKep+C/8AkTdE/wCwfB/6AK16oeH0WPQ7CNFCottGFUDAA2jir1dK1RwS3ClFJS0xC0UlFAC0lFFAC0lLSGgBRRSCloEFFFFIQhNGaDSCmMdRSCloEFNJpx6U00DRq+HfvT/Rf61qnrWV4d+9P9F/rWsa1hsYVPiENJQaMVZmY+v/AOvh/wB0/wA6zs1oa+czw/7h/nWdWMtzph8Ipqlrf/IHvf8Ar3f/ANBNXKpa3/yBr3/r3f8A9BNQ9jSO6PME6U6mx9KdXAekFNalzTW6UAep6J/yBrL/AK90/wDQRVuqejf8gay/694//QRVyu+Ox5stwoooqhCig0A0ZpCCgUUCgGLSEUtFAgoppoosMdRTaWiwAaSnUlMEApaSjrSBi000tIaARq+HfvT/AEX+taxNZPh3rP8ARf61q1rHY56nxBSGlzVTUbsW8eFIMrD5R6e9NuxKTbsjK1aTzL5gOiDb/jVXvS+55NJWR1JWQVS1v/kDXv8A17v/AOgmrpqlrf8AyB73/r3f/wBBNKWxUdzy+P7tOpqD5RSmvPPSFNMbpTqa3SmB6lov/IGsf+veP/0EVcFU9F/5A1l/17p/6CKuV3x2PNluwooopiCiig0ABoWkoFIQ+im06gQhFJTqDQMbRRRTuMXNFJRmkIM0A0lKKAHCkalpDQIv6JNFEZvNkVMgY3HGetaLX1oo/wCPhD9Oa57FKPrVKViZQTdzUudUGCLdCT/ef/Csx2Z3LuxZj1JpM0hpN3KjFLYKKDSUFBVHXTjR70/9O7/+gmrprM8USiLw/esTy0ewfVjiplsOO6POE+7QaE6YoNcB6QU1ulOpCM0AeoaIc6NZH/p3T/0EVcrM8LSibw9ZMDkrH5Z+qnFadd8dkebLdhS0lFUIWkopRQAlApcUUAFLSUUWAUUGkzRSEKBS0CigBtIafim4oASgUcUoxQMdSZopKBWCjNFGKBhmg0lLQIBSE0GsvxDqv9k2iTmAzb32ABtuOCc/pSbtqCTk7I0iecVxPjXVkuZl063YNHC26VgeC/p+HP4/Sq994n1C9jaJFS1RhgiMksR/vH+mKxGXHQVz1Kt1ZHXSo8ruw6UUCjFYHSFFLSGgDofBGsLaXLadctthnbdE5PCv0wfY8fiPeu7II615GqA9a3NP8UalYxLC2y6iUYAlJ3AegYc/nmt6dWysznq0uZ3R39FZvhzVf7XtJJ/s5gKPsI37s8Zz0960z9K6E7q6OVpp2YlKKMUVQhaSiigAopRRQAlFFFACilNNFLSELSGlzRQIaaSlNJTKFopBS0IAoo5oFAC0lLSUhCGsjxRpc+q2cUEDxoUk3kvnGMEdq2KUVMldWHGTi7o4QeD9TB4ntfzb/CnnwhqR/wCW9r+bf4V3FFR7GJr7eZwn/CHan/z8Wn5t/hS/8IfqX/Pxafm3+FdzRT9jEft5nC/8Ifqf/Pxafm3+FA8Han/z8Wn5t/hXdA0UvYxF7eZw/wDwiGpf8/Fp+bf4Un/CHakTzcWn5t/hXdUhNHsYh7eZkeF9Ln0q0lhnkjcvJvBTOAMAd616KStErKyM223di0UUVYgooopAFFJS0AFFFBoABRSUtAH/2Q==" alt="Players’ Tavern"><span class="t"><span>遊戲吧</span><em>Players’ Tavern</em></span></a>
+  <nav><a href="#intro" data-i="nav.0"></a><a href="#rules" data-i="nav.1"></a><a href="#zone" data-i="nav.2"></a></nav>
+  <button class="gear" id="openSet" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
 <main id="top">
-  <div class="hero reveal">
-    <img data-logo alt="">
+  <div class="hero">
+    <img id="hl" alt="">
     <h1>遊戲吧 Players’ Tavern</h1>
-    <p>屬於大家的遊戲交流空間</p>
-    <a class="btn" href="https://discord.gg/xhHbq3mCn" target="_blank" rel="noopener">加入 Discord 伺服器</a>
-    <div class="down">向下滑動 ↓</div>
+    <p data-i="tag"></p>
+    <a class="btn" href="https://discord.gg/xhHbq3mCn" target="_blank" rel="noopener" data-i="join"></a>
+    <div class="down" data-i="down"></div>
   </div>
 
   <section id="intro" class="reveal">
-    <h2><small>ABOUT</small>👋 歡迎來到本社群！</h2>
-    <div class="card">
-      <p style="margin-top:0">這裡是屬於大家的遊戲交流空間，無論是討論最新遊戲、分享心得，還是揪人一起開黑，都非常歡迎！</p>
-      <ul>
-        <li>與夥伴一起<b>討論遊戲、交流技巧</b></li>
-        <li>使用<b>揪團頻道</b>快速找到隊友</li>
-        <li>加入<b>語音頻道</b>，一起暢快聊天打遊戲</li>
-      </ul>
+    <h2><small>ABOUT</small><span data-i="introT"></span></h2>
+    <div class="card"><p style="margin-top:0" data-i="introP"></p><ul id="bl"></ul></div>
+    <details><summary data-i="remT"></summary><div><ul id="rm"></ul><p class="note" data-i="note"></p></div></details>
+    <p class="wish" data-i="wish"></p>
+    <div class="live card reveal">
+      <div class="lh"><span class="dot" id="dot"></span><b data-i="live.0"></b></div>
+      <div class="nums"><div><strong id="on">—</strong><span data-i="live.1"></span></div><div><strong id="mem">—</strong><span data-i="live.2"></span></div></div>
+      <a class="btn" href="https://discord.gg/xhHbq3mCn" target="_blank" rel="noopener" data-i="join"></a>
+      <p class="off" id="off" data-i="live.3"></p>
     </div>
-    <details><summary>✅ 請記得（點擊展開）</summary><div>
-      <ul><li>保持友善，尊重每位成員</li><li>遵守伺服器規則，維持良好氛圍</li><li>有任何問題可以向管理員詢問</li></ul>
-      <p class="note">✨ 加入伺服器 = 同意遵守規則</p>
-    </div></details>
-    <p style="text-align:center;color:var(--mut);margin-top:22px">祝你在這裡找到好隊友，一起享受遊戲的樂趣！</p>
   </section>
 
   <section id="rules" class="reveal">
-    <h2><small>RULES</small>📜 伺服器規則（遊戲討論 & 揪團）</h2>
-    <p class="lead">本規範旨在建立一個公平、安全且具備高品質交流環境的社群。所有加入本伺服器之成員，均視為無條件同意遵守以下條款。管理團隊將依此準則進行社群秩序維護。</p>
-
-    <details class="reveal"><summary>一、核心行為準則與零容忍紅線</summary><div><ol>
-      <li><b>反歧視與仇恨言論：</b>嚴禁任何針對性別、性傾向、種族、宗教、身心障礙、國籍或社會地位之歧視、貶低、煽動仇恨或侮辱性言論。<div class="note">若只是單獨開種族玩笑，未特定攻擊某人，則不違反規則。</div></li>
-      <li><b>嚴禁騷擾與霸凌：</b>禁止任何形式的人身攻擊、威脅、惡意嘲諷或持續性騷擾行為。<div class="note">細則：成員間若涉及非針對性、未造成他人明顯不適之情緒性發言（如一般髒話），管理團隊將不予處理；但若演變為針對特定對象之辱罵，將即刻介入。</div></li>
-      <li><b>隱私權保護 (Doxxing)：</b>絕對禁止肉搜、公開或散布任何成員之真實生活資訊（如姓名、住宅、電話、私密照片或社交帳號）。</li>
-      <li><b>不當內容禁令：</b>嚴禁發布、連結或暗示任何涉及色情 (NSFW)、極端暴力、殘忍血腥或違反兒童及少年保護相關法規之影音、文字或連結。</li>
-    </ol></div></details>
-
-    <details class="reveal"><summary>二、資訊安全與社群誠信規範</summary><div><ol>
-      <li><b>身分誠信原則：</b>嚴禁冒用管理人員、特定知名人士或他人身分。禁止使用易產生混淆的頭像、暱稱或身分組名稱。</li>
-      <li><b>嚴禁誤導與詐騙：</b>禁止散布未經證實的伺服器假消息、釣魚網站連結、虛假投資邀約或任何試圖獲取他人帳號憑證之詐欺行為。</li>
-      <li><b>惡意軟體防治：</b>禁止分享任何具破壞性之程式碼、病毒、木馬程式或任何可能損害他人設備之軟體檔案。</li>
-    </ol></div></details>
-
-    <details class="reveal"><summary>三、頻道秩序與互動禮儀</summary><div><ol>
-      <li><b>主題分流與標記：</b>請遵循各頻道設立之宗旨進行討論。尋找遊戲夥伴應於「揪團專屬頻道」進行，並適度使用標記功能。嚴禁無故使用 @everyone 或 @here 進行非必要之廣播。</li>
-      <li><b>語音秩序維護：</b>語音頻道內禁止使用變聲器進行惡意騷擾、播放高分貝噪音 (Mic Spamming) 或進行任何干擾他人對話之行為。</li>
-      <li><b>智慧財產權守法：</b>成員應尊重著作權。禁止在本伺服器散布、要求或提供任何非法盜版資源、破解軟體、授權碼或其他侵權內容。</li>
-    </ol></div></details>
-
-    <details class="reveal"><summary>四、反垃圾訊息與廣告管制</summary><div><ol>
-      <li><b>洗版防治機制：</b>禁止在公共頻道內進行無意義的重複超過 5 遍以上貼圖、文字、GIF 或短時間內連續發言，以確保閱聽品質。</li>
-      <li><b>商業與宣傳限制：</b>未經管理團隊正式書面授權，禁止於本伺服器（含個人私訊）發布任何形式之商業廣告、外部伺服器邀請連結或個人頻道之推廣訊息。</li>
-    </ol></div></details>
-
-    <details class="reveal"><summary>五、違規處分機制與申訴</summary><div>
-      <div class="steps">
-        <div class="step"><i>1</i><div><b>第一階段 - 初犯</b><br>管理人員將給予官方「口頭警告」並記錄於案。</div></div>
-        <div class="step"><i>2</i><div><b>第二階段 - 再犯</b><br>經警告後仍未改善，將立即處以「禁言 (Timeout) 24 小時以上」之處分，期間無法發言及加入語音。</div></div>
-        <div class="step"><i>3</i><div><b>第三階段 - 三犯</b><br>若禁言期滿後再次違規，將執行「強制踢出 (Kick) 3 天以上」之處分。</div></div>
-        <div class="step"><i>4</i><div><b>最終階段 - 終身停權</b><br>若成員於重新加入後仍有違規行為，或情節嚴重者，管理團隊將執行「永久封鎖 (Permanent Ban)」，禁止其再次進入本社群。</div></div>
-      </div>
-      <ul style="margin-top:16px">
-        <li><b>檢舉渠道：</b>若遭遇騷擾或發現違規行為，請檢具原始訊息連結與截圖，私訊聯繫在線之「管理員」。</li>
-        <li><b>最終解釋權：</b>伺服器管理團隊保有對本規範之最終修改、增補及解釋之權利。</li>
-      </ul>
-    </div></details>
-    <p style="text-align:right;color:var(--mut);font-size:.85rem;margin-top:14px">發布日期：2026/5/4　第二版</p>
+    <h2><small>RULES</small><span data-i="rulesT"></span></h2>
+    <p class="lead" data-i="lead"></p>
+    <div id="rl"></div>
+    <p class="date" data-i="date"></p>
   </section>
 
   <section id="zone" class="reveal">
-    <h2><small>COMMUNITY ZONE</small>社群專區</h2>
-    <p style="color:var(--mut)">除了 Discord，也歡迎追蹤我們的其他平台！</p>
-    <div class="grid">
-      <a class="link reveal" href="https://discord.gg/xhHbq3mCn" target="_blank" rel="noopener"><h3>💬 Discord 伺服器</h3><p>透過永久邀請連結加入，立即聊天、揪團開黑。</p><span>加入伺服器 →</span></a>
-      <a class="link reveal" href="https://www.youtube.com/@%E9%81%8A%E6%88%B2%E5%90%A7PlayersTavern" target="_blank" rel="noopener"><h3>▶ YouTube 頻道</h3><p>遊戲吧 Players Tavern 官方頻道，觀看精彩內容與活動紀錄。</p><span>前往頻道 →</span></a>
-      <a class="link reveal" href="https://www.facebook.com/groups/26744165975223882/?rdid=MOv5qSL2XTdhkHzb&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fg%2F1DpU2PMVaS%2F#" target="_blank" rel="noopener"><h3>👥 Facebook 社團</h3><p>加入社團，與更多玩家交流討論、獲取最新消息。</p><span>加入社團 →</span></a>
-    </div>
+    <h2><small>COMMUNITY ZONE</small><span data-i="zoneT"></span></h2>
+    <p style="color:var(--mut)" data-i="zoneP"></p>
+    <div class="grid" id="zg"></div>
   </section>
 </main>
 
 <footer>
   © 2026 遊戲吧 Players’ Tavern<br>
-  <a id="p1">隱私權聲明</a> ・ <a id="p2">使用條款</a>
+  <a id="p1" data-i="foot.0"></a> ・ <a id="p2" data-i="foot.1"></a>
 </footer>
 
 <div class="ov" id="ov"><div class="panel">
-  <div class="top" style="--i:0"><h3>⚙ 設定</h3><button class="x" id="close" aria-label="關閉">✕</button></div>
-  <div class="row" style="--i:1"><b>背景顏色</b><div class="seg" id="theme"><button data-v="light">白色</button><button data-v="dark">黑色</button></div></div>
-  <div class="row" style="--i:2"><b>文字大小</b><div class="seg" id="size"><button data-v="s">小</button><button data-v="m">中</button><button data-v="l">大</button></div></div>
-  <details id="priv" style="--i:3"><summary>隱私權聲明</summary><div>
-    <p>本網站為「遊戲吧 Players’ Tavern」社群之介紹網站，不要求註冊，亦不主動蒐集您的姓名、聯絡方式等個人資料。</p>
-    <ul><li>您選擇的背景顏色與文字大小僅儲存於您自己的瀏覽器中，不會上傳。</li><li>網站內的 YouTube、Facebook 等外部連結，將依各平台自身的隱私政策處理資料。</li><li>在 Discord 中的行為與資料，適用 Discord 之條款與本社群規則。</li></ul>
-  </div></details>
-  <details id="terms" style="--i:4"><summary>使用條款</summary><div>
-    <ul><li>使用本網站即表示您同意本條款，以及「伺服器規則」之內容。</li><li>網站內容（含名稱、頭像與文字）屬本社群所有，未經同意請勿作商業用途或冒用。</li><li>本網站內容可能隨時更新，管理團隊保有最終修改與解釋之權利。</li><li>外部連結之內容由第三方負責，本社群不負擔相關責任。</li></ul>
-  </div></details>
+  <div class="top" style="--i:0"><h3 data-i="setT"></h3><button class="x" id="close" aria-label="Close">✕</button></div>
+  <div class="row" style="--i:1"><b data-i="lang"></b><div class="seg" id="lg"><button data-v="zh">繁體中文</button><button data-v="en">English</button><button data-v="ja">日本語</button><button data-v="ko">한국어</button></div></div>
+  <div class="row col" style="--i:2"><b data-i="bg"></b><button class="blk" id="bgBtn"><span class="mini" id="bgMini"><i></i><i></i><i></i></span><span class="bt"><strong id="bgName"></strong><small data-i="bgHint"></small></span><span class="chev">›</span></button></div>
+  <div class="row" style="--i:3"><b data-i="size"></b><div class="seg" id="size"><button data-v="s" data-i="sizes.0"></button><button data-v="m" data-i="sizes.1"></button><button data-v="l" data-i="sizes.2"></button></div></div>
+  <details id="priv" style="--i:4"><summary data-i="privT"></summary><div id="pv"></div></details>
+  <details id="terms" style="--i:5"><summary data-i="termsT"></summary><div id="tm"></div></details>
 </div></div>
 
+<div class="sheet" id="sheet"><div class="sc"><div class="top"><h3 data-i="bg"></h3><button class="x" id="sx" aria-label="Close">✕</button></div><div class="pks" id="pks"></div></div></div>
 <script>
-const R=document.documentElement,ov=document.getElementById('ov');
-const lg=document.getElementById('logo').src;document.querySelectorAll('[data-logo]').forEach(i=>i.src=lg);
-function ld(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
-function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const TH=[["light","#fff","#a8714a","#f6f3ef"],["dark","#0e0e0e","#d29a70","#1a1816"],["sand","#f3e7d6","#8a5530","#ebdcc6"],["navy","#0b1426","#6ea8ff","#131f38"],["forest","#0d1a14","#5fcf94","#14261d"],["violet","#150f24","#b18cff","#20173a"],["sakura","#fdf0f2","#cf4a74","#f8e0e5"]];
+const T={
+zh:{nav:["社群介紹","伺服器規則","社群專區"],tag:"屬於大家的遊戲交流空間",join:"加入 Discord 伺服器",down:"向下滑動 ↓",introT:"👋 歡迎來到本社群！",introP:"這裡是屬於大家的遊戲交流空間，無論是討論最新遊戲、分享心得，還是揪人一起開黑，都非常歡迎！",bl:["與夥伴一起<b>討論遊戲、交流技巧</b>","使用<b>揪團頻道</b>快速找到隊友","加入<b>語音頻道</b>，一起暢快聊天打遊戲"],remT:"✅ 請記得（點擊展開）",rem:["保持友善，尊重每位成員","遵守伺服器規則，維持良好氛圍","有任何問題可以向管理員詢問"],note:"✨ 加入伺服器 = 同意遵守規則",wish:"祝你在這裡找到好隊友，一起享受遊戲的樂趣！",live:["Discord 即時狀態","線上","成員","即時人數會在正式網站上顯示"],rulesT:"📜 伺服器規則（遊戲討論 & 揪團）",lead:"本規範旨在建立一個公平、安全且具備高品質交流環境的社群。所有加入本伺服器之成員，均視為無條件同意遵守以下條款。管理團隊將依此準則進行社群秩序維護。",date:"發布日期：2026/5/4　第二版",zoneT:"社群專區",zoneP:"除了 Discord，也歡迎追蹤我們的其他平台！",cards:[["💬 Discord 伺服器","透過永久邀請連結加入，立即聊天、揪團開黑。","加入伺服器 →"],["▶ YouTube 頻道","遊戲吧 Players Tavern 官方頻道，觀看精彩內容與活動紀錄。","前往頻道 →"],["👥 Facebook 社團","加入社團，與更多玩家交流討論、獲取最新消息。","加入社團 →"]],foot:["隱私權聲明","使用條款"],setT:"⚙ 設定",lang:"語言",bg:"背景顏色",bgHint:"點擊選擇背景樣式",size:"文字大小",sizes:["小","中","大"],themes:["白色","黑色","沙色","深藍","森綠","紫夜","櫻粉"],privT:"隱私權聲明",privP:"本網站為「遊戲吧 Players’ Tavern」社群之介紹網站，不要求註冊，亦不主動蒐集您的姓名、聯絡方式等個人資料。",privL:["您選擇的語言、背景顏色與文字大小僅儲存於您自己的瀏覽器中，不會上傳。","網站內的 YouTube、Facebook 等外部連結，將依各平台自身的隱私政策處理資料。","為顯示即時人數，您的瀏覽器會連線至 Discord 取得公開的人數資料。","在 Discord 中的行為與資料，適用 Discord 之條款與本社群規則。"],termsT:"使用條款",termsL:["使用本網站即表示您同意本條款，以及「伺服器規則」之內容。","網站內容（含名稱、頭像與文字）屬本社群所有，未經同意請勿作商業用途或冒用。","本網站內容可能隨時更新，管理團隊保有最終修改與解釋之權利。","外部連結之內容由第三方負責，本社群不負擔相關責任。"]},
+en:{nav:["About","Rules","Community"],tag:"A game-chat space for everyone",join:"Join our Discord",down:"Scroll down ↓",introT:"👋 Welcome to our community!",introP:"This is a gaming space for everyone — whether you’re discussing the latest games, sharing tips, or looking for teammates to play with, you’re warmly welcome!",bl:["Discuss games and swap tips with <b>fellow players</b>","Use the <b>party-finding channels</b> to find teammates fast","Hop into <b>voice channels</b> to chat and play together"],remT:"✅ Please remember (tap to expand)",rem:["Be friendly and respect every member","Follow the server rules to keep a good atmosphere","Ask a moderator if you have any questions"],note:"✨ Joining the server = agreeing to follow the rules",wish:"May you find great teammates here and enjoy the fun of gaming together!",live:["Discord Live Status","Online","Members","Live counts appear on the published site"],rulesT:"📜 Server Rules (Game Talk & Party Finding)",lead:"These rules aim to build a fair, safe, and high-quality community. Everyone who joins this server is considered to unconditionally agree to the terms below. The moderation team maintains order according to these guidelines.",date:"Published: 2026/5/4 · Second edition",zoneT:"Community Zone",zoneP:"Besides Discord, follow us on our other platforms too!",cards:[["💬 Discord Server","Join via our permanent invite link to chat and team up right away.","Join the server →"],["▶ YouTube Channel","The official Players Tavern channel — watch highlights and event recaps.","Visit the channel →"],["👥 Facebook Group","Join the group to chat with more players and catch the latest news.","Join the group →"]],foot:["Privacy Policy","Terms of Use"],setT:"⚙ Settings",lang:"Language",bg:"Background",bgHint:"Tap to choose a style",size:"Text size",sizes:["S","M","L"],themes:["White","Black","Sand","Navy","Forest","Violet","Sakura"],privT:"Privacy Policy",privP:"This website is an introduction site for the “遊戲吧 Players’ Tavern” community. It requires no registration and does not actively collect personal data such as your name or contact details.",privL:["Your language, background color, and text size are stored only in your own browser and are never uploaded.","External links to YouTube, Facebook, and similar platforms are handled under each platform’s own privacy policy.","To show live member counts, your browser connects to Discord to fetch public community numbers.","Your activity and data on Discord are governed by Discord’s terms and this community’s rules."],termsT:"Terms of Use",termsL:["By using this website, you agree to these terms and the Server Rules.","The site’s content (including name, avatar, and text) belongs to this community; do not use it commercially or impersonate it without permission.","Content may be updated at any time; the moderation team reserves the right of final amendment and interpretation.","External links are the responsibility of third parties; this community accepts no liability for them."]},
+ja:{nav:["コミュニティ紹介","サーバールール","コミュニティ"],tag:"みんなのためのゲーム交流スペース",join:"Discordに参加する",down:"下へスクロール ↓",introT:"👋 コミュニティへようこそ！",introP:"ここはみんなのためのゲーム交流スペースです。最新ゲームの話題、攻略のコツの共有、一緒に遊ぶ仲間探しなど、どなたでも大歓迎です！",bl:["仲間と一緒に<b>ゲームの話や攻略の交流</b>","<b>募集チャンネル</b>で素早く仲間を見つけよう","<b>ボイスチャンネル</b>に参加して、おしゃべりしながらゲームを楽しもう"],remT:"✅ お願いしたいこと（タップで展開）",rem:["みんなに優しく、お互いを尊重しましょう","サーバールールを守り、良い雰囲気を保ちましょう","わからないことは管理者に聞いてください"],note:"✨ サーバーに参加 ＝ ルールに同意したものとみなします",wish:"ここで素敵な仲間と出会い、ゲームの楽しさを一緒に味わえますように！",live:["Discordリアルタイム状況","オンライン","メンバー","リアルタイム人数は公開サイトで表示されます"],rulesT:"📜 サーバールール（ゲーム討論＆メンバー募集）",lead:"本ルールは、公平で安全、そして質の高い交流環境をつくることを目的としています。サーバーに参加したすべてのメンバーは、以下の条項に無条件で同意したものとみなされます。運営チームはこの基準に基づいて秩序を維持します。",date:"公開日：2026/5/4　第2版",zoneT:"コミュニティ",zoneP:"Discord以外のプラットフォームもぜひフォローしてください！",cards:[["💬 Discordサーバー","永久招待リンクから参加して、すぐにチャットや仲間探しを始めよう。","サーバーに参加 →"],["▶ YouTubeチャンネル","「遊戲吧 Players Tavern」公式チャンネル。見どころやイベントの記録をチェック。","チャンネルへ →"],["👥 Facebookグループ","グループに参加して、より多くのプレイヤーと交流し、最新情報を入手しよう。","グループに参加 →"]],foot:["プライバシーポリシー","利用規約"],setT:"⚙ 設定",lang:"言語",bg:"背景色",bgHint:"タップしてスタイルを選択",size:"文字サイズ",sizes:["小","中","大"],themes:["ホワイト","ブラック","サンド","ネイビー","フォレスト","バイオレット","さくら"],privT:"プライバシーポリシー",privP:"このサイトは「遊戲吧 Players’ Tavern」コミュニティの紹介サイトです。登録は不要で、お名前や連絡先などの個人情報を積極的に収集することはありません。",privL:["選択した言語・背景色・文字サイズは、お使いのブラウザ内にのみ保存され、送信されません。","YouTubeやFacebookなどの外部リンク先では、各プラットフォームのプライバシーポリシーに従ってデータが扱われます。","リアルタイムの人数を表示するため、お使いのブラウザがDiscordに接続して公開の人数データを取得します。","Discord内での行動やデータには、Discordの利用規約と本コミュニティのルールが適用されます。"],termsT:"利用規約",termsL:["本サイトを利用することで、本規約および「サーバールール」に同意したものとみなします。","サイト内のコンテンツ（名称、アイコン、文章を含む）は本コミュニティに帰属します。無断での商用利用やなりすましはご遠慮ください。","内容は予告なく更新されることがあり、運営チームは修正・解釈の最終的な権利を有します。","外部リンク先の内容は第三者が責任を負い、本コミュニティは責任を負いません。"]},
+ko:{nav:["커뮤니티 소개","서버 규칙","커뮤니티"],tag:"모두를 위한 게임 교류 공간",join:"Discord 참여하기",down:"아래로 스크롤 ↓",introT:"👋 커뮤니티에 오신 것을 환영합니다!",introP:"이곳은 모두를 위한 게임 교류 공간입니다. 최신 게임 이야기, 공략 공유, 함께 플레이할 동료 찾기까지 누구나 환영해요!",bl:["동료들과 <b>게임 이야기와 노하우를 나눠 보세요</b>","<b>파티 모집 채널</b>로 빠르게 팀원을 찾아보세요","<b>음성 채널</b>에 들어와 수다 떨며 함께 게임하세요"],remT:"✅ 꼭 기억해 주세요 (눌러서 펼치기)",rem:["친절하게, 모든 멤버를 존중해 주세요","서버 규칙을 지켜 좋은 분위기를 유지해 주세요","궁금한 점은 운영진에게 문의해 주세요"],note:"✨ 서버 참여 = 규칙 준수에 동의",wish:"이곳에서 좋은 팀원을 만나 게임의 즐거움을 함께 누리시길 바랍니다!",live:["Discord 실시간 현황","온라인","멤버","실시간 인원은 공개 사이트에서 표시됩니다"],rulesT:"📜 서버 규칙 (게임 토론 & 파티 모집)",lead:"본 규칙은 공정하고 안전하며 품격 있는 교류 환경을 만들기 위한 것입니다. 이 서버에 참여한 모든 멤버는 아래 조항에 무조건 동의한 것으로 간주되며, 운영진은 이 기준에 따라 질서를 유지합니다.",date:"공개일: 2026/5/4 · 제2판",zoneT:"커뮤니티 존",zoneP:"Discord 외에 다른 플랫폼도 많이 팔로우해 주세요!",cards:[["💬 Discord 서버","영구 초대 링크로 참여해 바로 대화하고 팀을 꾸려 보세요.","서버 참여 →"],["▶ YouTube 채널","「遊戲吧 Players Tavern」 공식 채널에서 하이라이트와 이벤트 기록을 확인하세요.","채널 바로가기 →"],["👥 Facebook 그룹","그룹에 가입해 더 많은 플레이어와 소통하고 최신 소식을 받아보세요.","그룹 가입 →"]],foot:["개인정보 처리방침","이용 약관"],setT:"⚙ 설정",lang:"언어",bg:"배경 색상",bgHint:"눌러서 스타일 선택",size:"글자 크기",sizes:["작게","보통","크게"],themes:["화이트","블랙","샌드","네이비","포레스트","바이올렛","벚꽃"],privT:"개인정보 처리방침",privP:"이 웹사이트는 「遊戲吧 Players’ Tavern」 커뮤니티를 소개하는 사이트입니다. 회원 가입이 필요 없으며, 이름이나 연락처 같은 개인정보를 적극적으로 수집하지 않습니다.",privL:["선택한 언어, 배경 색상, 글자 크기는 사용자의 브라우저에만 저장되며 업로드되지 않습니다.","YouTube, Facebook 등 외부 링크는 각 플랫폼의 개인정보 처리방침에 따라 데이터가 처리됩니다.","실시간 인원수를 표시하기 위해 사용자의 브라우저가 Discord에 접속하여 공개된 인원 데이터를 가져옵니다.","Discord에서의 활동과 데이터에는 Discord 약관과 본 커뮤니티 규칙이 적용됩니다."],termsT:"이용 약관",termsL:["본 웹사이트를 이용하면 본 약관과 「서버 규칙」에 동의한 것으로 봅니다.","사이트의 콘텐츠(이름, 프로필 사진, 글 포함)는 본 커뮤니티에 귀속되며, 무단 상업적 이용이나 사칭을 금지합니다.","내용은 언제든지 업데이트될 수 있으며, 운영진은 최종 수정 및 해석 권한을 가집니다.","외부 링크의 내용은 제3자가 책임지며, 본 커뮤니티는 이에 대한 책임을 지지 않습니다."]}
+};
+/* rules: [title, items[[bold,text,note?]]] ; 5th: [title, steps[[a,b]], list[[b,x]]] */
+const RU={
+zh:[["一、核心行為準則與零容忍紅線",[["反歧視與仇恨言論：","嚴禁任何針對性別、性傾向、種族、宗教、身心障礙、國籍或社會地位之歧視、貶低、煽動仇恨或侮辱性言論。","若只是單獨開種族玩笑，未特定攻擊某人，則不違反規則。"],["嚴禁騷擾與霸凌：","禁止任何形式的人身攻擊、威脅、惡意嘲諷或持續性騷擾行為。","細則：成員間若涉及非針對性、未造成他人明顯不適之情緒性發言（如一般髒話），管理團隊將不予處理；但若演變為針對特定對象之辱罵，將即刻介入。"],["隱私權保護 (Doxxing)：","絕對禁止肉搜、公開或散布任何成員之真實生活資訊（如姓名、住宅、電話、私密照片或社交帳號）。"],["不當內容禁令：","嚴禁發布、連結或暗示任何涉及色情 (NSFW)、極端暴力、殘忍血腥或違反兒童及少年保護相關法規之影音、文字或連結。"]]],
+["二、資訊安全與社群誠信規範",[["身分誠信原則：","嚴禁冒用管理人員、特定知名人士或他人身分。禁止使用易產生混淆的頭像、暱稱或身分組名稱。"],["嚴禁誤導與詐騙：","禁止散布未經證實的伺服器假消息、釣魚網站連結、虛假投資邀約或任何試圖獲取他人帳號憑證之詐欺行為。"],["惡意軟體防治：","禁止分享任何具破壞性之程式碼、病毒、木馬程式或任何可能損害他人設備之軟體檔案。"]]],
+["三、頻道秩序與互動禮儀",[["主題分流與標記：","請遵循各頻道設立之宗旨進行討論。尋找遊戲夥伴應於「揪團專屬頻道」進行，並適度使用標記功能。嚴禁無故使用 @everyone 或 @here 進行非必要之廣播。"],["語音秩序維護：","語音頻道內禁止使用變聲器進行惡意騷擾、播放高分貝噪音 (Mic Spamming) 或進行任何干擾他人對話之行為。"],["智慧財產權守法：","成員應尊重著作權。禁止在本伺服器散布、要求或提供任何非法盜版資源、破解軟體、授權碼或其他侵權內容。"]]],
+["四、反垃圾訊息與廣告管制",[["洗版防治機制：","禁止在公共頻道內進行無意義的重複超過 5 遍以上貼圖、文字、GIF 或短時間內連續發言，以確保閱聽品質。"],["商業與宣傳限制：","未經管理團隊正式書面授權，禁止於本伺服器（含個人私訊）發布任何形式之商業廣告、外部伺服器邀請連結或個人頻道之推廣訊息。"]]],
+["五、違規處分機制與申訴",[["第一階段 - 初犯","管理人員將給予官方「口頭警告」並記錄於案。"],["第二階段 - 再犯","經警告後仍未改善，將立即處以「禁言 (Timeout) 24 小時以上」之處分，期間無法發言及加入語音。"],["第三階段 - 三犯","若禁言期滿後再次違規，將執行「強制踢出 (Kick) 3 天以上」之處分。"],["最終階段 - 終身停權","若成員於重新加入後仍有違規行為，或情節嚴重者，管理團隊將執行「永久封鎖 (Permanent Ban)」，禁止其再次進入本社群。"]],[["檢舉渠道：","若遭遇騷擾或發現違規行為，請檢具原始訊息連結與截圖，私訊聯繫在線之「管理員」。"],["最終解釋權：","伺服器管理團隊保有對本規範之最終修改、增補及解釋之權利。"]]]],
+en:[["1. Core Conduct & Zero-Tolerance Rules",[["Anti-discrimination & hate speech: ","Any discrimination, belittling, incitement of hatred, or insulting remarks targeting gender, sexual orientation, race, religion, disability, nationality, or social status are strictly prohibited.","A standalone ethnic joke that does not target anyone specific is not a violation."],["No harassment or bullying: ","Personal attacks, threats, malicious mockery, or persistent harassment of any kind are prohibited.","Details: non-targeted emotional remarks that do not clearly make others uncomfortable (such as ordinary swearing) will not be acted upon; but if it turns into abuse aimed at a specific person, we will step in immediately."],["Privacy protection (doxxing): ","Doxxing, or disclosing or spreading any member’s real-life information (name, home address, phone number, private photos, social accounts), is absolutely forbidden."],["Inappropriate content: ","Posting, linking, or hinting at pornography (NSFW), extreme violence, gore, or any media, text, or links that violate laws protecting children and teenagers is strictly prohibited."]]],
+["2. Information Security & Community Integrity",[["Identity integrity: ","Impersonating staff, public figures, or other people is prohibited. Avatars, nicknames, or role names that could cause confusion are not allowed."],["No misinformation or scams: ","Spreading unverified false server news, phishing links, fake investment offers, or any scam to obtain others’ account credentials is prohibited."],["Malware prevention: ","Sharing destructive code, viruses, trojans, or any software that may harm others’ devices is prohibited."]]],
+["3. Channel Etiquette & Interaction",[["Topics & mentions: ","Follow each channel’s purpose. Look for teammates in the party-finding channel and use mentions appropriately. Do not use @everyone or @here for unnecessary broadcasts."],["Voice order: ","Do not use voice changers to harass, play loud noise (mic spamming), or otherwise disrupt others’ conversations in voice channels."],["Intellectual property: ","Respect copyright. Distributing, requesting, or providing pirated resources, cracked software, license keys, or other infringing content is prohibited."]]],
+["4. Anti-Spam & Advertising",[["Anti-flooding: ","Do not repeat meaningless stickers, text, or GIFs more than 5 times, or post continuously in a short period, in public channels."],["Commercial & promotion limits: ","Without formal written authorization from the moderation team, commercial ads, external server invite links, or personal channel promotions (including in DMs) are prohibited."]]],
+["5. Penalties & Appeals",[["Stage 1 – First offense","A moderator will issue an official verbal warning and keep a record."],["Stage 2 – Repeat offense","If there is no improvement after the warning, you will be timed out for 24 hours or more; you cannot speak or join voice channels."],["Stage 3 – Third offense","If you violate the rules again after the timeout ends, you will be kicked for 3 days or more."],["Final stage – Permanent ban","Members who keep violating the rules after rejoining, or whose offenses are severe, will be permanently banned from the community."]],[["Reporting: ","If you encounter harassment or spot a violation, send the original message link and a screenshot via DM to an online moderator."],["Final interpretation: ","The moderation team reserves the right to amend, supplement, and interpret these rules."]]]],
+ja:[["1. 中核となる行動規範とゼロトレランス",[["差別・ヘイトスピーチの禁止：","性別、性的指向、人種、宗教、障がい、国籍、社会的地位に対する差別、中傷、憎悪の扇動、侮辱的な発言は一切禁止します。","特定の個人を攻撃しない、単発の人種ジョークは違反にはなりません。"],["ハラスメント・いじめの禁止：","個人攻撃、脅迫、悪意ある嘲笑、継続的な嫌がらせはいかなる形でも禁止します。","細則：特定の相手を狙わず、他者に明らかな不快感を与えない感情的な発言（一般的な汚い言葉など）には、運営は対処しません。ただし特定の相手への罵倒に発展した場合は、直ちに介入します。"],["プライバシー保護（個人情報の特定・晒し）：","メンバーの実生活の情報（氏名、住所、電話番号、private な写真、SNSアカウントなど）の特定・公開・拡散は絶対に禁止します。"],["不適切なコンテンツの禁止：","ポルノ（NSFW）、過度な暴力、残虐・グロテスクな表現、児童・青少年保護関連法令に違反する映像・文章・リンクの投稿、リンク、示唆は禁止します。"]]],
+["2. 情報セキュリティとコミュニティの信頼",[["本人性の誠実さ：","運営メンバー、著名人、他人へのなりすましは禁止します。紛らわしいアイコン、ニックネーム、ロール名の使用も禁止です。"],["誤情報・詐欺の禁止：","未確認のサーバーに関するデマ、フィッシングサイトのリンク、偽の投資勧誘、他人のアカウント情報を盗もうとする詐欺行為は禁止します。"],["マルウェア対策：","破壊的なコード、ウイルス、トロイの木馬、他人の端末に害を与えるおそれのあるソフトウェアの共有は禁止します。"]]],
+["3. チャンネル秩序とマナー",[["話題の分類とメンション：","各チャンネルの趣旨に沿って話してください。ゲーム仲間の募集は「募集専用チャンネル」で行い、メンションは適度に使いましょう。理由なく @everyone や @here で不必要な一斉通知をしないでください。"],["ボイスチャットの秩序：","ボイスチャンネルでは、ボイスチェンジャーでの嫌がらせ、大音量の再生（マイクスパム）、他人の会話を妨害する行為は禁止します。"],["知的財産権の遵守：","著作権を尊重してください。違法コピー、クラックソフト、ライセンスキーなど権利を侵害するコンテンツの配布・要求・提供は禁止します。"]]],
+["4. スパム・宣伝の制限",[["連投対策：","公開チャンネルで、意味のないスタンプ・文章・GIFを5回を超えて繰り返したり、短時間に連続投稿したりすることは禁止します。"],["商業・宣伝の制限：","運営チームの正式な書面による許可なく、商業広告、外部サーバーの招待リンク、個人チャンネルの宣伝（DMを含む）を行うことは禁止します。"]]],
+["5. 違反時の処分と申し立て",[["第1段階：初犯","運営が公式に「口頭警告」を行い、記録します。"],["第2段階：再犯","警告後も改善が見られない場合、直ちに「タイムアウト24時間以上」とし、その間は発言・ボイス参加ができません。"],["第3段階：三犯","タイムアウト終了後に再び違反した場合、「キック（強制退出）3日以上」とします。"],["最終段階：永久追放","再参加後も違反を続けた場合、または悪質な場合は「永久BAN」とし、再入場を禁止します。"]],[["通報方法：","嫌がらせや違反を見つけたら、元のメッセージのリンクとスクリーンショットを添えて、オンラインの「管理者」へDMしてください。"],["最終解釈権：","運営チームは、本ルールの修正・追加・解釈の最終的な権利を有します。"]]]],
+ko:[["1. 핵심 행동 수칙 및 무관용 원칙",[["차별·혐오 표현 금지: ","성별, 성적 지향, 인종, 종교, 장애, 국적, 사회적 지위에 대한 차별, 비하, 혐오 선동, 모욕적 발언을 엄격히 금지합니다.","특정인을 공격하지 않는 일회성 인종 농담은 규칙 위반이 아닙니다."],["괴롭힘·따돌림 금지: ","모든 형태의 인신공격, 협박, 악의적 조롱, 지속적인 괴롭힘을 금지합니다.","세부 사항: 특정인을 겨냥하지 않고 타인에게 뚜렷한 불쾌감을 주지 않는 감정적 발언(일반적인 욕설 등)은 운영진이 처리하지 않습니다. 단, 특정 대상에 대한 욕설로 번질 경우 즉시 개입합니다."],["개인정보 보호(신상털이): ","멤버의 실제 생활 정보(이름, 주소, 전화번호, 사적인 사진, SNS 계정 등)를 알아내거나 공개·유포하는 행위는 절대 금지합니다."],["부적절한 콘텐츠 금지: ","음란물(NSFW), 극단적 폭력, 잔혹·혐오스러운 표현, 아동·청소년 보호 관련 법규를 위반하는 영상·글·링크를 게시하거나 연결하거나 암시하는 행위를 금지합니다."]]],
+["2. 정보 보안 및 커뮤니티 신뢰 규범",[["신원 성실 원칙: ","운영진, 유명인 또는 타인을 사칭하는 행위를 금지합니다. 혼동을 줄 수 있는 프로필 사진, 닉네임, 역할 이름도 사용할 수 없습니다."],["허위 정보·사기 금지: ","확인되지 않은 서버 관련 가짜 소식, 피싱 사이트 링크, 가짜 투자 권유, 타인의 계정 정보를 빼내려는 사기 행위를 금지합니다."],["악성 소프트웨어 방지: ","파괴적인 코드, 바이러스, 트로이 목마 등 타인의 기기에 피해를 줄 수 있는 소프트웨어 파일의 공유를 금지합니다."]]],
+["3. 채널 질서와 상호작용 예절",[["주제 구분 및 멘션: ","각 채널의 목적에 맞게 대화해 주세요. 게임 동료 찾기는 「파티 모집 전용 채널」에서 하고 멘션은 적절히 사용하세요. 이유 없이 @everyone 또는 @here 로 불필요한 전체 알림을 보내지 마세요."],["음성 채널 질서: ","음성 채널에서 음성 변조기로 괴롭히거나, 큰 소음을 틀거나(마이크 스팸), 다른 사람의 대화를 방해하는 행위를 금지합니다."],["지식재산권 준수: ","저작권을 존중해 주세요. 불법 복제물, 크랙 소프트웨어, 라이선스 키 등 권리를 침해하는 콘텐츠를 배포·요청·제공하는 행위를 금지합니다."]]],
+["4. 스팸 및 광고 제한",[["도배 방지: ","공개 채널에서 의미 없는 스티커, 글, GIF를 5회 넘게 반복하거나 짧은 시간에 연속으로 글을 올리는 행위를 금지합니다."],["상업·홍보 제한: ","운영진의 공식 서면 승인 없이 상업 광고, 외부 서버 초대 링크, 개인 채널 홍보(DM 포함)를 하는 것을 금지합니다."]]],
+["5. 위반 처분 및 이의 제기",[["1단계 - 초범","운영진이 공식 「구두 경고」를 하고 기록으로 남깁니다."],["2단계 - 재범","경고 후에도 개선되지 않으면 즉시 「타임아웃 24시간 이상」 처분을 하며, 기간 중에는 채팅과 음성 참여가 불가능합니다."],["3단계 - 3회 위반","타임아웃 종료 후 다시 위반하면 「강제 퇴장(킥) 3일 이상」 처분을 합니다."],["최종 단계 - 영구 정지","재가입 후에도 위반을 계속하거나 사안이 중대한 경우 「영구 차단(밴)」하며 다시 입장할 수 없습니다."]],[["신고 방법: ","괴롭힘을 당하거나 위반 행위를 발견하면 원본 메시지 링크와 스크린샷을 첨부하여 접속 중인 「운영진」에게 DM으로 알려 주세요."],["최종 해석권: ","운영진은 본 규칙을 수정·보완·해석할 최종 권한을 가집니다."]]]]
+};
+const R=document.documentElement,ov=document.getElementById('ov'),$=id=>document.getElementById(id);
+const ld=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const nl=(navigator.language||'en').slice(0,2);
+let lang=ld('pt-lang',{zh:'zh',ja:'ja',ko:'ko'}[nl]||'en');
+$('hl').src=$('logo').src;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;io.unobserve(el);setTimeout(()=>el.classList.add('in'),+el.dataset.d||0)}}),{threshold:.12});
 function mark(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
-function setTheme(v){R.dataset.theme=v;sv('pt-theme',v);mark('theme',v)}
+function render(){
+ const t=T[lang];
+ R.lang={zh:'zh-Hant',en:'en',ja:'ja',ko:'ko'}[lang];
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=e.dataset.i.split('.').reduce((o,p)=>o[p],t));
+ const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+ $('bl').innerHTML=li(t.bl);$('rm').innerHTML=li(t.rem);
+ $('pv').innerHTML='<p style="margin-top:0">'+t.privP+'</p><ul>'+li(t.privL)+'</ul>';
+ $('tm').innerHTML='<ul style="margin-top:0">'+li(t.termsL)+'</ul>';
+ $('rl').innerHTML=RU[lang].map((s,k)=>{let b;
+  if(k<4)b='<ol>'+s[1].map(([x,y,n])=>'<li><b>'+x+'</b>'+y+(n?'<div class="note">'+n+'</div>':'')+'</li>').join('')+'</ol>';
+  else b='<div class="steps">'+s[1].map(([x,y],j)=>'<div class="step"><i>'+(j+1)+'</i><div><b>'+x+'</b><br>'+y+'</div></div>').join('')+'</div><ul style="margin-top:16px">'+s[2].map(([x,y])=>'<li><b>'+x+'</b>'+y+'</li>').join('')+'</ul>';
+  return '<details class="reveal" data-d="'+(k*90)+'"><summary>'+s[0]+'</summary><div>'+b+'</div></details>'}).join('');
+ const hr=["https://discord.gg/xhHbq3mCn","https://www.youtube.com/@%E9%81%8A%E6%88%B2%E5%90%A7PlayersTavern","https://www.facebook.com/groups/26744165975223882/?rdid=MOv5qSL2XTdhkHzb&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fg%2F1DpU2PMVaS%2F#"];
+ $('zg').innerHTML=t.cards.map((c,i)=>'<a class="link reveal" data-d="'+(i*130)+'" href="'+hr[i]+'" target="_blank" rel="noopener"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><span>'+c[2]+'</span></a>').join('');
+ buildPk();
+ 
+ mark('lg',lang);mark('size',R.dataset.size);
+ document.querySelectorAll('#rl .reveal,#zg .reveal').forEach(e=>io.observe(e));
+}
+function setTheme(v){R.dataset.theme=v;sv('pt-theme',v);markPk()}
+function markPk(){const t=T[lang],cur=R.dataset.theme,k=TH.findIndex(x=>x[0]===cur),x=TH[k];document.querySelectorAll('.pk').forEach(b=>b.classList.toggle('on',b.dataset.v===cur));$('bgMini').style.cssText='--b:'+x[1]+';--a:'+x[2]+';--c:'+x[3];$('bgName').textContent=t.themes[k]}
+function buildPk(){const t=T[lang],mini=x=>'<span class="mini" style="--b:'+x[1]+';--a:'+x[2]+';--c:'+x[3]+'"><i></i><i></i><i></i></span>';$('pks').innerHTML=TH.map((x,i)=>'<button class="pk" data-v="'+x[0]+'" style="--n:'+i+'">'+mini(x)+'<span>'+t.themes[i]+'</span></button>').join('');markPk()}
+function applyTheme(v,x,y){const go=()=>setTheme(v);if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){go();return}R.style.setProperty('--vx',x+'px');R.style.setProperty('--vy',y+'px');try{document.startViewTransition(go)}catch(e){go()}}
 function setSize(v){R.dataset.size=v;sv('pt-size',v);mark('size',v)}
-setTheme(ld('pt-theme','light'));setSize(ld('pt-size','m'));
-document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>setTheme(b.dataset.v));
+function setLang(v){if(v===lang)return;lang=v;sv('pt-lang',v);const m=$('top');m.style.opacity=0;m.style.transform='translateY(10px)';setTimeout(()=>{render();m.style.opacity='';m.style.transform=''},280)}
+R.dataset.theme=ld('pt-theme','light');R.dataset.size=ld('pt-size','m');
+document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.v));
 document.querySelectorAll('#size button').forEach(b=>b.onclick=()=>setSize(b.dataset.v));
 function tog(d){const c=d.querySelector(':scope>div'),o=d.classList.contains('o');if(d._a)d._a.cancel();
-if(!o){d.classList.add('o');d.open=true;const h=c.offsetHeight;d._a=c.animate([{height:'0px',paddingBottom:'0px',opacity:0},{height:h+'px',paddingBottom:'18px',opacity:1}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'})}
-else{d.classList.remove('o');const h=c.offsetHeight,a=c.animate([{height:h+'px',paddingBottom:'18px',opacity:1},{height:'0px',paddingBottom:'0px',opacity:0}],{duration:450,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});d._a=a;a.onfinish=()=>{d.open=false;a.cancel();d._a=null}}}
-document.querySelectorAll('details').forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();tog(d)}));
-function open_(id){ov.classList.add('on');document.body.style.overflow='hidden';ov.scrollTop=0;if(id)setTimeout(()=>{const d=document.getElementById(id);if(!d.classList.contains('o'))tog(d);setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),200)},900)}
-function close_(){ov.classList.remove('on');document.body.style.overflow=''}
-document.getElementById('openSet').onclick=()=>open_();
-document.getElementById('p1').onclick=()=>open_('priv');
-document.getElementById('p2').onclick=()=>open_('terms');
-document.getElementById('close').onclick=close_;
-
-document.onkeydown=e=>{if(e.key==='Escape')close_()};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach((el,i)=>io.observe(el));
+ if(!o){d.classList.add('o');d.open=true;const h=c.offsetHeight;d._a=c.animate([{height:'0px',paddingBottom:'0px',opacity:0},{height:h+'px',paddingBottom:'18px',opacity:1}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'})}
+ else{d.classList.remove('o');const h=c.offsetHeight,a=c.animate([{height:h+'px',paddingBottom:'18px',opacity:1},{height:'0px',paddingBottom:'0px',opacity:0}],{duration:450,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});d._a=a;a.onfinish=()=>{d.open=false;a.cancel();d._a=null}}}
+document.addEventListener('click',e=>{const s=e.target.closest('summary');if(s){e.preventDefault();tog(s.parentElement)}});
+function open_(id){ov.classList.add('on');document.body.style.overflow='hidden';ov.scrollTop=0;if(id)setTimeout(()=>{const d=$(id);if(!d.classList.contains('o'))tog(d);setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),200)},900)}
+function close_(){$('sheet').classList.remove('on');ov.classList.remove('on');document.body.style.overflow=''}
+$('openSet').onclick=()=>open_();$('p1').onclick=()=>open_('priv');$('p2').onclick=()=>open_('terms');$('close').onclick=close_;
+$('bgBtn').onclick=()=>$('sheet').classList.add('on');$('sx').onclick=()=>$('sheet').classList.remove('on');$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').classList.remove('on')};
+$('pks').onclick=e=>{const b=e.target.closest('.pk');if(!b)return;const r=b.getBoundingClientRect();applyTheme(b.dataset.v,r.left+r.width/2,r.top+r.height/2)};
+document.onkeydown=e=>{if(e.key==='Escape'){if($('sheet').classList.contains('on'))$('sheet').classList.remove('on');else close_()}};
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+render();
+const bar=document.createElement('div');bar.id='bar';document.body.prepend(bar);
+const fx=document.createElement('div');fx.id='bgfx';fx.innerHTML='<i></i><i></i><i></i>';document.body.prepend(fx);
+let tp=0,cp=0,lp=-1;const sp=()=>{const h=document.documentElement.scrollHeight-innerHeight;tp=h>0?Math.min(scrollY/h,1):0};addEventListener('scroll',sp,{passive:true});addEventListener('resize',sp);sp();
+(function loop(){cp+=(tp-cp)*.07;if(Math.abs(tp-cp)<.0005)cp=tp;if(cp!==lp){lp=cp;fx.style.setProperty('--p',cp.toFixed(4))}requestAnimationFrame(loop)})();
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')'},{passive:true});
+const links=[...document.querySelectorAll('nav a')],spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['intro','rules','zone'].forEach(id=>spy.observe($(id)));
+/* Discord live counts (works on the published site; blocked inside the preview sandbox) */
+function cnt(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const s=performance.now();(function f(n){const p=Math.min((n-s)/900,1);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(s)}
+async function poll(){try{const r=await fetch('https://discord.com/api/v10/invites/xhHbq3mCn?with_counts=true');if(!r.ok)throw 0;const d=await r.json();if(typeof d.approximate_member_count!=='number')throw 0;cnt($('on'),d.approximate_presence_count);cnt($('mem'),d.approximate_member_count);$('dot').classList.add('ok');$('off').hidden=true}catch(e){$('off').hidden=false}}
+poll();setInterval(poll,60000);
 </script>
 </body>
 </html>
