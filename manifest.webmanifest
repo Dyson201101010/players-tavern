@@ -1,0 +1,31 @@
+{
+  "name": "遊戲吧 Players’ Tavern",
+  "short_name": "遊戲吧",
+  "description": "遊戲吧 Players’ Tavern 是屬於大家的遊戲交流空間：討論遊戲、揪團找隊友、語音開黑。A friendly gaming community on Discord: find teammates, share tips and play together.",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0e0e",
+  "theme_color": "#a8714a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

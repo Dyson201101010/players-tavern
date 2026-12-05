@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dyson201101010.github.io/players-tavern/sitemap.xml
