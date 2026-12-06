@@ -3,7 +3,7 @@
 import { writeFileSync, appendFileSync } from 'node:fs';
 
 const SITE = 'https://dyson201101010.github.io/players-tavern/';
-const DISCORD_CODE = 'xhHbq3mCn';
+const DISCORD_CODE = 'sjPxU3xxkW';
 const YOUTUBE = 'https://www.youtube.com/@%E9%81%8A%E6%88%B2%E5%90%A7PlayersTavern';
 const FACEBOOK = 'https://www.facebook.com/groups/26744165975223882/';
 
