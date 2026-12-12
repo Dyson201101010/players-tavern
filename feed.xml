@@ -5,8 +5,21 @@
     <link>https://dyson201101010.github.io/players-tavern/</link>
     <description>遊戲吧 Players’ Tavern 社群與網站的最新公告</description>
     <language>zh-TW</language>
-    <lastBuildDate>Tue, 01 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://dyson201101010.github.io/players-tavern/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>公告｜假帳號驗證新制</title>
+      <link>https://dyson201101010.github.io/players-tavern/#news-20261212</link>
+      <guid isPermaLink="false">https://dyson201101010.github.io/players-tavern/news/20261212</guid>
+      <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
+      <description>近期群組內頻繁發生有假帳號在公開頻道內發布詐騙訊息，且近乎每週至少會有一位假帳號，因此為了預防此類行為再發生，管理團隊將針對以下幾點進行驗證
+
+1.帳號創建時間過近(大部分假帳號皆會在創帳號後一週或半月內加入)
+2.無頭像 (假帳號通常不會對Discord頭像進行設定)
+3.名稱隨機或毫無排序 (大量的假帳號名稱皆為亂碼或是毫無意義的文字排序)
+
+若管理員在群組內發現符合上述三點的成員，將會進行@回覆驗證，若無回覆將直接永久停權</description>
+    </item>
     <item>
       <title>官方網站正式上線！</title>
       <link>https://dyson201101010.github.io/players-tavern/#news-20261202</link>
