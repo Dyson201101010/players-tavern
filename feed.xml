@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>遊戲吧 Players’ Tavern 公告</title>
+    <link>https://dyson201101010.github.io/players-tavern/</link>
+    <description>遊戲吧 Players’ Tavern 社群與網站的最新公告</description>
+    <language>zh-TW</language>
+    <lastBuildDate>Tue, 01 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <atom:link href="https://dyson201101010.github.io/players-tavern/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>官方網站正式上線！</title>
+      <link>https://dyson201101010.github.io/players-tavern/#news-20261202</link>
+      <guid isPermaLink="false">https://dyson201101010.github.io/players-tavern/news/20261202</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <description>「遊戲吧 Players’ Tavern」官方網站上線了！在這裡可以查看伺服器規則、取得社群連結，還能使用隨機工具箱。設定頁面可切換背景樣式、文字大小與語言。</description>
+    </item>
+    <item>
+      <title>伺服器規則第二版發布</title>
+      <link>https://dyson201101010.github.io/players-tavern/#news-20260504</link>
+      <guid isPermaLink="false">https://dyson201101010.github.io/players-tavern/news/20260504</guid>
+      <pubDate>Sun, 03 May 2026 16:00:00 GMT</pubDate>
+      <description>伺服器規則已更新為第二版，涵蓋核心行為準則、資訊安全、頻道秩序、反垃圾訊息與違規處分機制。請所有成員重新閱讀。</description>
+    </item>
+  </channel>
+</rss>

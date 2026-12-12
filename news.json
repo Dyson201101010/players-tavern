@@ -1,0 +1,47 @@
+[
+  {
+    "id": "20261202",
+    "d": "2026-12-02",
+    "new": true,
+    "t": {
+      "zh": "官方網站正式上線！",
+      "en": "Our official website is live!",
+      "ja": "公式サイトが公開されました！",
+      "ko": "공식 웹사이트가 오픈했어요!",
+      "fr": "Notre site officiel est en ligne !",
+      "es": "¡Nuestro sitio oficial ya está en línea!",
+      "pt": "Nosso site oficial está no ar!"
+    },
+    "b": {
+      "zh": "「遊戲吧 Players’ Tavern」官方網站上線了！在這裡可以查看伺服器規則、取得社群連結，還能使用隨機工具箱。設定頁面可切換背景樣式、文字大小與語言。",
+      "en": "The official “遊戲吧 Players’ Tavern” website is now online! Read the server rules, find our community links, and try the random toolbox. In Settings you can switch background styles, text size, and language.",
+      "ja": "「遊戲吧 Players’ Tavern」の公式サイトが公開されました！サーバールールの確認やコミュニティのリンク、ランダムツールボックスが使えます。設定から背景スタイル・文字サイズ・言語を切り替えられます。",
+      "ko": "「遊戲吧 Players’ Tavern」 공식 웹사이트가 오픈했습니다! 서버 규칙 확인, 커뮤니티 링크, 랜덤 도구 상자를 이용해 보세요. 설정에서 배경 스타일, 글자 크기, 언어를 바꿀 수 있어요.",
+      "fr": "Le site officiel de « 遊戲吧 Players’ Tavern » est en ligne ! Consultez le règlement, retrouvez nos liens communautaires et essayez la boîte à outils aléatoire. Dans les paramètres, changez le style d’arrière-plan, la taille du texte et la langue.",
+      "es": "¡El sitio oficial de «遊戲吧 Players’ Tavern» ya está disponible! Consulta las reglas, encuentra los enlaces de la comunidad y prueba la caja de herramientas aleatorias. En Ajustes puedes cambiar el estilo de fondo, el tamaño del texto y el idioma.",
+      "pt": "O site oficial do “遊戲吧 Players’ Tavern” já está online! Veja as regras, encontre os links da comunidade e experimente a caixa de ferramentas aleatórias. Em Configurações, você pode trocar o estilo de fundo, o tamanho do texto e o idioma."
+    }
+  },
+  {
+    "id": "20260504",
+    "d": "2026-05-04",
+    "t": {
+      "zh": "伺服器規則第二版發布",
+      "en": "Server Rules, second edition",
+      "ja": "サーバールール第2版を公開",
+      "ko": "서버 규칙 제2판 공개",
+      "fr": "Règlement du serveur, deuxième édition",
+      "es": "Reglas del servidor, segunda edición",
+      "pt": "Regras do servidor, segunda edição"
+    },
+    "b": {
+      "zh": "伺服器規則已更新為第二版，涵蓋核心行為準則、資訊安全、頻道秩序、反垃圾訊息與違規處分機制。請所有成員重新閱讀。",
+      "en": "The server rules have been updated to the second edition, covering core conduct, information security, channel etiquette, anti-spam, and penalties. All members, please read them again.",
+      "ja": "サーバールールを第2版に更新しました。中核となる行動規範、情報セキュリティ、チャンネルの秩序、スパム対策、違反時の処分を含みます。全メンバーの再読をお願いします。",
+      "ko": "서버 규칙이 제2판으로 업데이트되었습니다. 핵심 행동 수칙, 정보 보안, 채널 질서, 스팸 방지, 위반 처분이 포함되어 있으니 모든 멤버께서는 다시 읽어 주세요.",
+      "fr": "Le règlement du serveur passe à sa deuxième édition : principes fondamentaux, sécurité de l’information, organisation des salons, anti-spam et sanctions. Merci à tous les membres de le relire.",
+      "es": "Las reglas del servidor se han actualizado a la segunda edición e incluyen conducta esencial, seguridad de la información, orden de los canales, antispam y sanciones. Pedimos a todos los miembros que las lean de nuevo.",
+      "pt": "As regras do servidor foram atualizadas para a segunda edição, com conduta essencial, segurança da informação, ordem dos canais, antispam e punições. Pedimos que todos os membros leiam novamente."
+    }
+  }
+]
