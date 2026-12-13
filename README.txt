@@ -39,4 +39,4 @@ build-feed 會自動 commit，需要 Settings → Actions → General → Workfl
 【如果更換邀請連結、YouTube 或 Facebook 網址】
 請同步修改 scripts/check-links.mjs 最上方的設定，並告訴我更新網站內的連結與 QR Code。
 
-版本代碼：ab1c2c4c
+版本代碼：bt7e41c9
