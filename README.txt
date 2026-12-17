@@ -9,6 +9,12 @@
      若仍無法上傳，改用 Add file → Create new file，檔名輸入 .github/workflows/xxx.yml（輸入斜線會自動建立資料夾），再貼上內容。
 3. 等 1～3 分鐘，用 Ctrl+F5 強制重新整理網站。
 
+【重要：之後更新網站時，不要覆蓋你自己的資料】
+- 這些檔案會被你或 GitHub Actions 改動，更新網站時請「不要上傳」它們，否則會把你新增的公告蓋回舊版：
+  news.json、rules-updates.json、feed.xml、feed-en.xml
+- 另外 index.html 與 sitemap.xml 的公告區塊也會由 Actions 自動更新；若整包重傳，請先確認 news.json 沒被覆蓋。
+- 要改公告，只用公告編輯器產生 news.json 再貼到 GitHub（上面的流程），貼完前請確認最後一個字元是 ]。
+
 【之後怎麼更新公告？】
 - 開啟 https://dyson201101010.github.io/players-tavern/admin.html （公告編輯器，不會出現在搜尋引擎）。
 - 新增公告、按「複製 news.json」，到儲存庫開啟 news.json 的編輯頁，整個取代內容後 Commit。
@@ -31,7 +37,7 @@ robots.txt, sitemap.xml       搜尋引擎用
 【GitHub Actions（在 Actions 分頁可手動執行）】
 .github/workflows/link-check.yml    每天檢查 Discord／YouTube／Facebook／網站連結
 .github/workflows/i18n-check.yml    更新語言檔或公告時，自動檢查七種語言是否完整
-.github/workflows/build-feed.yml    news.json 變更時，自動重建 RSS
+.github/workflows/build-feed.yml    news.json 變更時，自動重建 RSS、首頁預先產生的公告、sitemap 與公告結構化資料
 .github/workflows/lighthouse.yml    每週與每次更新後，檢測效能與無障礙分數
 首次使用請確認：Settings → Actions → General 允許執行；Settings → General 勾選 Issues。
 build-feed 會自動 commit，需要 Settings → Actions → General → Workflow permissions 設為 Read and write permissions。
@@ -39,4 +45,12 @@ build-feed 會自動 commit，需要 Settings → Actions → General → Workfl
 【如果更換邀請連結、YouTube 或 Facebook 網址】
 請同步修改 scripts/check-links.mjs 最上方的設定，並告訴我更新網站內的連結與 QR Code。
 
-版本代碼：bt7e41c9
+【本次新增功能】
+- 公告封存與篩選：預設顯示最新 5 則，其餘可展開；超過 5 則時出現搜尋框與年份篩選。每則公告與每條規則本來就有專屬連結（🔗），現在連到較舊的公告會自動展開並閃一下標示。
+- 離線／重新連線提示、網站有新版本提示（原本就有）。
+- 無障礙：新增「連結一律加底線」「放大按鈕與點擊範圍」，並納入設定備份與還原（舊備份仍可匯入）。
+- 工具箱新增「倒數計時器」與「隨機排序」。
+- 搜尋引擎：首頁公告由 Actions 預先寫入 HTML、加入 WebSite 與公告的結構化資料、sitemap 加入 lastmod 與圖片、明確選語言時分頁標題會跟著語言。
+- 速度：繁中語言檔與主程式並行載入、公告改為背景載入不阻擋互動、Service Worker 與 Discord 人數延後到頁面載入完成後、關閉分頁時不再輪詢、圖示與分享圖壓縮。
+
+版本代碼：c5a8d03e
