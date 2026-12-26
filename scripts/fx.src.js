@@ -84,6 +84,13 @@ function draw(it, t) {
   } else if (kind === 'dice') g.rotation.set(.5 + p * 6, .6 + p * 8, .2);
   else if (kind === 'cat') g.rotation.set(.05, Math.sin(t * .5) * .25 + (p - .5) * 2.4, 0);
   else { g.rotation.set((p - .5) * .5, (p - .5) * 1.2 + Math.sin(t * .2) * .15, 0); g.scale.x = Math.max(.55, w / h * .9); }
+  if (!s) {
+    const dx = ptr.cx - (r.left + r.width / 2), dy = ptr.cy - (r.top + r.height / 2), near = kind !== 'net' && Math.hypot(dx, dy) < 160 ? 1 : 0;
+    it.hot = (it.hot || 0) + (near - (it.hot || 0)) * .1;
+    g.rotation.y += ptr.x * .35 + drag.a + it.hot * dx * .004; g.rotation.x += ptr.y * .2 - it.hot * dy * .003;
+    if (kind !== 'pad' && kind !== 'net') g.scale.setScalar((kind === 'bell' ? g.scale.x : 1) * (1 + it.hot * .14));
+    else if (kind === 'pad') g.scale.multiplyScalar(1 + it.hot * .1);
+  }
   cam.aspect = w / h; cam.updateProjectionMatrix();
   const cw = R.domElement.width, ch = R.domElement.height;
   if (w > cw || h > ch) R.setSize(Math.max(w, cw), Math.max(h, ch), false);
@@ -95,8 +102,8 @@ function draw(it, t) {
 }
 function frame(time) {
   lenis?.raf(time * 1000);
-  if (document.hidden || H.classList.contains('splash') || (still() && !dirty) || time - last < 1 / 32) return;
-  last = time; dirty = false;
+  if (document.hidden || H.classList.contains('splash') || (still() && !dirty) || time - last < 1 / 62) return;
+  const dt = Math.min(.05, time - last); last = time; world(time, dt); dirty = false;
   for (const it of items) if (it.vis) draw(it, time);
 }
 function three() {
@@ -119,6 +126,7 @@ function three() {
 function theme() {
   const c = getComputedStyle(H).getPropertyValue('--ac').trim();
   if (c) { ac.color.set(c); ac.emissive.set(c); items.forEach((i) => { const m = i.g.userData.m; if (m) m.color.set(c); }); }
+  if (c && W) { W.u.c.value.set(c); W.line.color.set(c); }
   dirty = true;
 }
 let on;
@@ -132,13 +140,100 @@ function motion() {
   ctx = gsap.context(() => {
     const tween = (el, a, b, start = 'top 96%', end = 'top 68%', trigger = el) =>
       gsap.fromTo(el, a, { ...b, ease: 'none', scrollTrigger: { trigger, start, end, scrub: .4 } });
-    document.querySelectorAll('main section h2').forEach((e) => tween(e, { x: -24, opacity: .2 }, { x: 0, opacity: 1 }));
-    document.querySelectorAll('#intro>.card,.botc').forEach((e) => tween(e, { scale: .94 }, { scale: 1 }));
+    document.querySelectorAll('main section h2').forEach((e) => tween(e, { x: -24, opacity: .2, clipPath: 'inset(-20% 100% -20% -5%)' }, { x: 0, opacity: 1, clipPath: 'inset(-20% -10% -20% -5%)' }));
+    document.querySelectorAll('#intro>.card,.botc').forEach((e) => tween(e, { scale: .94, clipPath: 'inset(14% 10% 14% 10% round 28px)' }, { scale: 1, clipPath: 'inset(-8% -8% -8% -8% round 28px)' }, 'top 96%', 'top 60%'));
     document.querySelectorAll('#zg>*').forEach((e, i) => tween(e, { '--fy': 24 + i * 16 + 'px' }, { '--fy': '0px' }, 'top bottom', 'top 70%', '#zg'));
     document.querySelectorAll('.hero>h1,.hero>p').forEach((e, i) => tween(e, { y: 0, opacity: 1 }, { y: -30 - i * 18, opacity: .3 }, 'top top', 'bottom top', '.hero'));
   });
 }
-three(); theme(); motion();
+/* ---- scroll-driven world: camera, morphing particles, gates, light ---- */
+const ptr = { x: 0, y: 0, tx: 0, ty: 0, cx: -999, cy: -999 }, drag = { a: 0, v: 0, x: null };
+let W;
+const SEL = ['.hero', '#intro', '#news', '#rules', '#tools', '#bot', '#zone'];
+function shape(k, i, n) {
+  const u = i / n, a = i * 2.39996, r = ((i * 7919) % 101) / 101, z = ((i * 104729) % 97) / 97 - .5;
+  const ball = (R0) => { const y = 1 - 2 * u, q = Math.sqrt(1 - y * y); return [Math.cos(a) * q * R0, y * R0, Math.sin(a) * q * R0]; };
+  if (k === 0) return [Math.cos(a) * (4 + r * 1.6), Math.sin(a) * (4 + r * 1.6), z * 5]; // tavern portal
+  if (k === 1) { const x = (r - .5) * 18, d = (u - .5) * 12; return [x, -3.4 + Math.sin(x * .8 + d) * .6, d]; } // wave floor
+  if (k === 2) return [((i % 14) - 6.5) * 1.25, (r - .5) * 12, z * 4]; // news streams
+  if (k === 3) return [((i % 24) - 11.5) * .65, (Math.floor(i / 24) / (n / 24) - .5) * 9, -2]; // orderly grid
+  if (k === 4) { const p = [(r - .5) * 6, (((i * 31) % 89) / 89 - .5) * 6, z * 6]; p[i % 3] = i % 2 ? 3 : -3; return p; } // dice cube
+  if (k === 5) return ball(3.8); // bot orb
+  return i % 3 ? ball(5.5) : [Math.cos(a) * 7.5, Math.sin(a) * 1.4, Math.sin(a) * 4]; // community orbit
+}
+function makeWorld() {
+  let r; try { r = new T.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' }); } catch { return; }
+  const cv = r.domElement; cv.id = 'world'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
+  const n = innerWidth < 700 ? 900 : 2200, shapes = SEL.map((_, k) => new Float32Array(Array.from({ length: n }, (_, i) => shape(k, i, n)).flat()));
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.BufferAttribute(shapes[0].slice(), 3)); geo.setAttribute('to', new T.BufferAttribute(shapes[1].slice(), 3));
+  const u = { m: { value: 0 }, t: { value: 0 }, c: { value: new T.Color() }, l: { value: new T.Vector3() }, o: { value: .6 }, d: { value: 1 } };
+  const mat = new T.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false,
+    vertexShader: 'attribute vec3 to;uniform float m,t,d;uniform vec3 l;varying float a,g;void main(){vec3 p=mix(position,to,m);p.y+=sin(t+p.x*1.7)*.09;vec4 v=modelViewMatrix*vec4(p,1.);float f=abs(-v.z-10.);gl_PointSize=(2.2+f*.75)*d*10./max(2.,-v.z);a=1./(1.+f*.3);g=1./(1.+distance(p,l)*.35);gl_Position=projectionMatrix*v;}',
+    fragmentShader: 'uniform vec3 c;uniform float o;varying float a,g;void main(){float k=length(gl_PointCoord-.5);if(k>.5)discard;gl_FragColor=vec4(mix(c,vec3(1.,.72,.4),g),smoothstep(.5,.15,k)*a*o*(.75+g));}' });
+  const scene = new T.Scene(), pts = new T.Points(geo, mat), gates = new T.Group(), line = new T.LineBasicMaterial({ transparent: true, opacity: .16 });
+  pts.frustumCulled = false;
+  for (let i = 0; i < 7; i++) {
+    const s = 6 + (i % 2), g = new T.LineLoop(new T.BufferGeometry().setFromPoints(new T.EllipseCurve(0, 0, s, s).getPoints(6).slice(0, 6).map((p) => new T.Vector3(p.x, p.y, 0))), line);
+    g.position.z = -i * 5; gates.add(g);
+  }
+  scene.add(pts, gates);
+  W = { r, cv, u, geo, shapes, scene, pts, gates, line, cam: new T.PerspectiveCamera(50, 1, .1, 60), pos: 0, seg: 0, q: Math.min(devicePixelRatio, 1.5), slow: 0 };
+  cv.addEventListener('webglcontextlost', () => { cv.remove(); W = null; });
+  sizeWorld();
+}
+function sizeWorld() {
+  if (!W) return;
+  W.r.setPixelRatio(W.q); W.r.setSize(innerWidth, innerHeight, false); W.u.d.value = W.q;
+  W.cam.aspect = innerWidth / innerHeight; W.cam.updateProjectionMatrix(); dirty = true;
+}
+function sectionPos() {
+  const mid = innerHeight / 2, c = SEL.map((s) => { const b = document.querySelector(s).getBoundingClientRect(); return b.top + Math.min(b.height, innerHeight) / 2; });
+  if (scrollY < 2) return 0;
+  if (scrollY + innerHeight > H.scrollHeight - 2) return c.length - 1;
+  let i = 0; while (i < c.length - 2 && c[i + 1] < mid) i++;
+  return i + clamp((mid - c[i]) / (c[i + 1] - c[i] || 1));
+}
+function world(t, dt) {
+  const s = still(), k = 1 - Math.exp(-dt * 8);
+  ptr.x += ((s ? 0 : ptr.tx) - ptr.x) * k; ptr.y += ((s ? 0 : ptr.ty) - ptr.y) * k;
+  if (drag.x === null) { drag.a += drag.v; drag.v *= .92; drag.a *= .96; }
+  H.style.setProperty('--mx', ptr.x.toFixed(3)); H.style.setProperty('--my', ptr.y.toFixed(3));
+  if (!W) return;
+  const goal = sectionPos(); W.pos += (goal - W.pos) * (s ? 1 : k);
+  const seg = Math.min(SEL.length - 2, Math.floor(W.pos)), f = W.pos - seg, e = f * f * (3 - 2 * f);
+  if (seg !== W.seg) {
+    W.seg = seg;
+    for (const [name, j] of [['position', seg], ['to', seg + 1]]) { const a = W.geo.attributes[name]; a.array.set(W.shapes[j]); a.needsUpdate = true; }
+  }
+  const tt = s ? 0 : t;
+  W.u.m.value = e; W.u.t.value = tt;
+  W.u.l.value.set(Math.sin(W.pos * 2) * 4 + ptr.x * 3, Math.cos(W.pos * 1.5) * 3 - ptr.y * 3, 1);
+  W.u.o.value = .62 - .2 * Math.min(1, W.pos); // quieter behind reading sections
+  W.cam.position.set(Math.sin(W.pos * 1.1) * 1.4 + ptr.x * .9, Math.sin(W.pos * .7) * .6 - ptr.y * .6, 10 - Math.sin(f * Math.PI) * 2.2);
+  W.cam.lookAt(0, 0, 0);
+  W.pts.rotation.y = Math.sin(tt * .08) * .15 + drag.a; W.pts.rotation.z = W.pos === 0 ? tt * .04 : 0;
+  W.gates.children.forEach((g, i) => { g.position.z = 4 - ((i * 5 - W.pos * 9 + 700) % 35); g.rotation.z = W.pos * .5 + i * .3 + tt * .03; });
+  W.r.render(W.scene, W.cam); W.cv.dataset.s = W.pos.toFixed(2);
+  // adaptive quality: lower resolution, then particle count, if frames stay slow
+  W.slow = dt > .024 ? W.slow + 1 : Math.max(0, W.slow - 1);
+  if (W.slow > 45) { W.slow = 0; if (W.q > .75) { W.q = Math.max(.75, W.q - .25); sizeWorld(); } else W.geo.setDrawRange(0, W.geo.attributes.position.count >> 1); }
+}
+addEventListener('pointermove', (e) => {
+  ptr.cx = e.clientX; ptr.cy = e.clientY;
+  if (e.pointerType === 'mouse') { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1; }
+  const c = e.target.closest?.('.card,.link');
+  if (c) { const b = c.getBoundingClientRect(); c.style.setProperty('--px', e.clientX - b.left + 'px'); c.style.setProperty('--py', e.clientY - b.top + 'px'); }
+}, { passive: true });
+addEventListener('touchstart', (e) => { if (e.target.closest('.sheet,input,textarea,select')) return; const p = e.touches[0]; drag.x = p.clientX; ptr.cx = p.clientX; ptr.cy = p.clientY; }, { passive: true });
+addEventListener('touchmove', (e) => {
+  if (drag.x === null) return;
+  const p = e.touches[0]; drag.v = (p.clientX - drag.x) * .006; drag.a += drag.v; drag.x = p.clientX; ptr.cx = p.clientX; ptr.cy = p.clientY;
+  ptr.tx = p.clientX / innerWidth * 2 - 1; ptr.ty = p.clientY / innerHeight * 2 - 1;
+}, { passive: true });
+for (const ev of ['touchend', 'touchcancel']) addEventListener(ev, () => { drag.x = null; ptr.tx = ptr.ty = 0; ptr.cx = ptr.cy = -999; });
+addEventListener('resize', sizeWorld);
+three(); makeWorld(); theme(); motion();
 gsap.ticker.add(frame);
 new MutationObserver(() => { motion(); theme(); }).observe(H, { attributes: true, attributeFilter: ['class', 'data-theme', 'style', 'data-tone'] });
 mq.addEventListener('change', motion);

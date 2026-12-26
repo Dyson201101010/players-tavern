@@ -54,3 +54,7 @@ h2 .fx{width:60px;height:60px;margin:-18px 0 -14px 10px}
 @media(max-width:700px){.hero>.fx-pad{width:104px;height:88px;top:14px;right:2px}.live>.fx{width:60px;height:52px}.fx-row>.fx{width:58px;height:58px}.botc>.fx{top:4px;margin-top:0;right:4px;width:84px;height:84px}.botc>p,.botc>ul{margin-right:0}.botc>h3,.botc>p{padding-right:76px}h2 .fx{width:50px;height:50px}}
 @media print{.fx{display:none!important}}
 #news h2{display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:start;align-items:center;column-gap:10px}#news h2>small,#news h2:after{grid-column:1/-1}#news h2>.fx{margin:-10px 0}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero>img{translate:calc(var(--mx,0)*14px) calc(var(--my,0)*10px)}.hero>h1{translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-5px)}h2>.fx,.live>.fx,.fx-row>.fx,.botc>.fx{translate:calc(var(--mx,0)*9px) calc(var(--my,0)*7px)}
+@media(hover:hover){.card:hover,.link:hover{background-image:radial-gradient(240px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%)}}
+@media print{#world{display:none}}
