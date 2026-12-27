@@ -55,6 +55,6 @@ build-feed 會自動 commit，需要 Settings → Actions → General → Workfl
 - 版面：修正 320px 以下小手機標題列溢出、橫向手機首頁被標題列遮住、公告連結按鈕太小；平板預設字級放大；超寬螢幕（1920／2560）自動放大字級與版面寬度；觸控平板的導覽列加大點擊範圍。
 - 速度：繁中語言檔與主程式並行載入、公告改為背景載入不阻擋互動、Service Worker 與 Discord 人數延後到頁面載入完成後、關閉分頁時不再輪詢、圖示與分享圖壓縮。
 
-版本代碼：b6e2d910
+版本代碼：c7a4f1e8
 
 【捲動與文字動畫】assets/fx.js 由 scripts/fx.src.js 打包（gsap 3.13.0、lenis 1.3.4，esbuild --bundle --minify）。網站不使用 3D／WebGL。要關閉動畫：刪除 index.html 中載入 fx.js 的那一行。

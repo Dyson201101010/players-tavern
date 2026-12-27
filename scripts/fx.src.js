@@ -46,6 +46,7 @@ function wave() {
 const ask = () => { raf ||= requestAnimationFrame(wave); };
 function point(e) {
   const p = e.touches ? e.touches[0] : e;
+  if (!p) return;
   px = p.clientX; py = p.clientY; ask();
   const t = e.target.closest?.('h2,.card,.link');
   if (t) { const b = t.getBoundingClientRect(); t.style.setProperty('--px', px - b.left + 'px'); t.style.setProperty('--py', py - b.top + 'px'); }
@@ -93,3 +94,37 @@ new MutationObserver(motion).observe(H, { attributes: true, attributeFilter: ['c
 new MutationObserver(() => setTimeout(() => { pos = []; if (on) build(); }, 400)).observe(H, { attributes: true, attributeFilter: ['lang'] });
 mq.addEventListener('change', motion);
 let tm; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => ScrollTrigger.refresh(), 200); }).observe(document.body);
+
+// hover and touch feedback for every block; .tch works the same for mouse and finger
+const HOT = 'main section, main .card, main .link, main .dwrap, main li, .blk, .btn, .chipb, .hero>p, footer button';
+const glow = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'glow' }));
+let hot = new Set(), off;
+function mark(target) {
+  const next = new Set();
+  for (let e = target; e && e.closest; e = e.parentElement) if (e.matches(HOT)) next.add(e);
+  hot.forEach((e) => next.has(e) || e.classList.remove('tch'));
+  next.forEach((e) => e.classList.add('tch'));
+  hot = next;
+}
+function track(e) {
+  clearTimeout(off);
+  const p = e.touches ? e.touches[0] : e;
+  if (!p) return;
+  glow.style.transform = `translate(${p.clientX}px,${p.clientY}px)`;
+  glow.classList.add('on');
+  mark(e.target);
+}
+const release = () => { off = setTimeout(() => { glow.classList.remove('on'); mark(null); }, 700); };
+addEventListener('pointermove', (e) => e.pointerType === 'mouse' && track(e), { passive: true });
+addEventListener('pointerdown', (e) => {
+  track(e);
+  if (still()) return;
+  const r = document.body.appendChild(Object.assign(document.createElement('i'), { className: 'rip' }));
+  r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+  setTimeout(() => r.remove(), 700);
+}, { passive: true });
+addEventListener('touchstart', track, { passive: true });
+addEventListener('touchmove', track, { passive: true });
+addEventListener('touchend', release);
+addEventListener('touchcancel', release);
+H.addEventListener('pointerleave', release);
