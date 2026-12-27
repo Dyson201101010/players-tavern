@@ -40,21 +40,21 @@ html.splash-rm #splash,html.splash-rm #splash *{animation:none!important;transit
 @media print{#splash{display:none!important}}
 .toc b{font-size:.76rem}
 .hero{padding-top:22px}
-/* ---- 3D decorations ---- */
-.fx{display:inline-block;position:relative;flex:none;width:64px;height:64px;vertical-align:middle;pointer-events:none}
-.fx canvas{position:absolute;inset:0;width:100%;height:100%}.fx:before{content:attr(data-g);position:absolute;inset:0;display:grid;place-items:center;font-size:30px;opacity:.55}.fx.on:before{display:none}
-.hero{position:relative}.hero>:not(.fx){position:relative;z-index:1}.hero>.fx-pad{position:absolute;z-index:0;width:210px;height:170px;top:110px;right:max(6px,calc(50% - 440px))}
-.live{position:relative}.live>.fx{position:absolute;top:4px;right:12px;width:84px;height:72px}
-h2 .fx{width:60px;height:60px;margin:-18px 0 -14px 10px}
-.fx-row{display:flex;align-items:center;gap:10px;margin-top:16px}.fx-row>.blk{flex:1;min-width:0;margin-top:0!important}.fx-row>.fx{width:80px;height:80px}
-.botc{position:relative}.botc>.fx{position:absolute;right:18px;top:50%;margin-top:-80px;width:160px;height:160px}.botc>p,.botc>ul{margin-right:160px}
-#zone{position:relative}#zone>:not(.fx){position:relative;z-index:1}#zone>.fx-net{position:absolute;z-index:0;inset:0;width:100%;height:100%;opacity:.6}
-.fx-net:before{background:radial-gradient(circle,var(--ac) 2px,transparent 3px) 0 0/64px 64px;opacity:.25}
-#zg>*{translate:0 var(--fy,0px)}html.lenis{scroll-behavior:auto}.lenis.lenis-stopped{overflow:hidden}
-@media(max-width:700px){.hero>.fx-pad{width:104px;height:88px;top:14px;right:2px}.live>.fx{width:60px;height:52px}.fx-row>.fx{width:58px;height:58px}.botc>.fx{top:4px;margin-top:0;right:4px;width:84px;height:84px}.botc>p,.botc>ul{margin-right:0}.botc>h3,.botc>p{padding-right:76px}h2 .fx{width:50px;height:50px}}
-@media print{.fx{display:none!important}}
-#news h2{display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:start;align-items:center;column-gap:10px}#news h2>small,#news h2:after{grid-column:1/-1}#news h2>.fx{margin:-10px 0}
-#world{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero>img{translate:calc(var(--mx,0)*14px) calc(var(--my,0)*10px)}.hero>h1{translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-5px)}h2>.fx,.live>.fx,.fx-row>.fx,.botc>.fx{translate:calc(var(--mx,0)*9px) calc(var(--my,0)*7px)}
-@media(hover:hover){.card:hover,.link:hover{background-image:radial-gradient(240px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%)}}
-@media print{#world{display:none}}
+/* ---- text motion ---- */
+html.lenis{scroll-behavior:auto}.lenis.lenis-stopped{overflow:hidden}
+#zg>*{translate:0 var(--fy,0px)}
+main section h2>span{align-self:flex-start;width:fit-content;max-width:100%;padding-inline:.08em;background:linear-gradient(transparent 66%,color-mix(in srgb,var(--ac) 30%,transparent) 0,color-mix(in srgb,var(--ac) 30%,transparent) 94%,transparent 0) no-repeat;background-size:var(--hl,100%) 100%}
+.wd{display:inline-block;white-space:nowrap}.ch{display:inline-block;transition:color .35s}.ch.lit{color:var(--ac)}
+@media(hover:hover){h2:hover>span{background-color:color-mix(in srgb,var(--ac) 7%,transparent)}.card:hover,.link:hover{background-image:radial-gradient(240px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--ac) 14%,transparent),transparent 70%)}}
+/* ---- typography ---- */
+html[lang^="zh"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:.015em}
+body{line-height:1.75;font-kerning:normal}
+h1{line-height:1.22;letter-spacing:.005em;text-wrap:balance}
+.hero h1{font-size:clamp(2rem,1.2rem + 3.6vw,3.5rem);font-weight:800}
+.hero>p{font-size:clamp(1rem,.92rem + .4vw,1.2rem);letter-spacing:.06em}
+main section h2{line-height:1.35;text-wrap:balance}main section h2>span{font-size:clamp(1.4rem,1.15rem + 1.1vw,2rem);font-weight:800}
+main section h2>small{font-size:.75rem;font-weight:700;letter-spacing:.2em}
+.card h3,.link h3{line-height:1.45}
+main p,main li{text-wrap:pretty;line-break:strict;overflow-wrap:anywhere}
+main section>p,.card p,.card li{max-width:40em}
+.dt,.nums{font-variant-numeric:tabular-nums}
